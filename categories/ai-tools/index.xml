@@ -7,7 +7,210 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
         <copyright>The Code Street</copyright>
-        <lastBuildDate>Sat, 28 Nov 2026 12:12:21 +0530</lastBuildDate><atom:link href="https://thecodestreet.dev/categories/ai-tools/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Wed, 02 Dec 2026 21:07:16 +0530</lastBuildDate><atom:link href="https://thecodestreet.dev/categories/ai-tools/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>How to Use OpenCode Desktop on Windows: Build an App Without the Terminal (FREE)</title>
+        <link>https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/</link>
+        <pubDate>Wed, 02 Dec 2026 19:30:00 +0530</pubDate>
+        
+        <guid>https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/</guid>
+        <description>&lt;img src="https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/cover.png" alt="Featured image of post How to Use OpenCode Desktop on Windows: Build an App Without the Terminal (FREE)" /&gt;&lt;p&gt;This is the same expense tracker from episode 1, with the same prompt and the same free model. This time, I didn&amp;rsquo;t type a single command.&lt;/p&gt;
+&lt;p&gt;In this guide, I install the OpenCode desktop app on Windows, pick a free model with no account and no sign-in, plan and build the app, and test it inside the app. I also cover the real problems I hit while recording and how to fix each one.&lt;/p&gt;
+&lt;p&gt;This is part 2 of my OpenCode series. Part 1 set up the terminal version: &lt;a class=&#34;link&#34; href=&#34;https://thecodestreet.dev/post/how-to-use-opencode-on-windows/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;How to Use OpenCode on Windows for FREE&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;-watch-the-video&#34;&gt;🎥 Watch the Video
+&lt;/h2&gt;&lt;div class=&#34;video-wrapper&#34;&gt;
+    &lt;iframe loading=&#34;lazy&#34; 
+            src=&#34;https://www.youtube.com/embed/EC7AVDSGOg0&#34; 
+            allowfullscreen 
+            title=&#34;YouTube Video&#34;
+    &gt;
+    &lt;/iframe&gt;
+&lt;/div&gt;
+
+&lt;p&gt;👉 &lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;https://youtu.be/EC7AVDSGOg0&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Watch on YouTube: How to Use OpenCode Desktop on Windows&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-what-is-the-opencode-desktop-app&#34;&gt;🧠 What Is the OpenCode Desktop App?
+&lt;/h2&gt;&lt;p&gt;&lt;img src=&#34;https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/what_desktop_is.webp&#34;
+	width=&#34;1280&#34;
+	height=&#34;720&#34;
+	srcset=&#34;https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/what_desktop_is_hu_73e36d36fe58db8.webp 480w, https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/what_desktop_is_hu_63af1b333604cae7.webp 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;The desktop app is the same agent in a new window: sessions, tabs, review, browser and terminal&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;177&#34;
+		data-flex-basis=&#34;426px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;The desktop app is the same OpenCode agent as the terminal version, with the same models and the same Plan and Build modes. The difference is the window around it: your sessions on the side, a review view for changes, a built-in browser, and a settings screen you can click through instead of editing config files.&lt;/p&gt;
+&lt;h2 id=&#34;1-step-1-download-and-install&#34;&gt;1️⃣ Step 1: Download and Install
+&lt;/h2&gt;&lt;p&gt;&lt;img src=&#34;https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/x64_or_arm64.webp&#34;
+	width=&#34;1280&#34;
+	height=&#34;720&#34;
+	srcset=&#34;https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/x64_or_arm64_hu_dfb9010f6f3b2e1e.webp 480w, https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/x64_or_arm64_hu_597d967bd024dfd3.webp 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;x64 for most Windows PCs, ARM64 for Snapdragon laptops&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;177&#34;
+		data-flex-basis=&#34;426px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;Go to &lt;a class=&#34;link&#34; href=&#34;https://opencode.ai/download&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;opencode.ai/download&lt;/a&gt; and scroll to &lt;strong&gt;Desktop&lt;/strong&gt;. Windows has two installers:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;x64:&lt;/strong&gt; most Windows PCs (Intel and AMD)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ARM64:&lt;/strong&gt; Snapdragon laptops&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Not sure which one you have? Open &lt;strong&gt;Settings → System → About&lt;/strong&gt; and check &lt;strong&gt;System type&lt;/strong&gt;. Then run the installer like any other app.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Upgrading from the old desktop app?&lt;/strong&gt; OpenCode 1 now offers the upgrade to OpenCode 2. You can restart to upgrade, upgrade on quit, or do it later, and your sessions, projects and settings are kept (&lt;a class=&#34;link&#34; href=&#34;https://github.com/anomalyco/opencode/releases/tag/v1.19.6&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;v1.19.6 release notes&lt;/a&gt;). If your old app says it &amp;ldquo;no longer supports free models&amp;rdquo;, this upgrade is the fix.&lt;/p&gt;
+&lt;h2 id=&#34;2-step-2-open-a-project&#34;&gt;2️⃣ Step 2: Open a Project
+&lt;/h2&gt;&lt;p&gt;Click &lt;strong&gt;Open project&lt;/strong&gt;, create a new folder (I used &lt;code&gt;expense-tracker-desktop&lt;/code&gt;), and click &lt;strong&gt;Select Folder&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;💡 &lt;strong&gt;Do this now, not later:&lt;/strong&gt; if the app offers &lt;strong&gt;Create Git repository&lt;/strong&gt;, click it. The review view only shows changes in a Git repository. Without one, it says &amp;ldquo;No tracked changes&amp;rdquo; (more on that below).&lt;/p&gt;
+&lt;h2 id=&#34;3-step-3-pick-a-free-model&#34;&gt;3️⃣ Step 3: Pick a Free Model
+&lt;/h2&gt;&lt;p&gt;Open the &lt;strong&gt;model picker under the chat box&lt;/strong&gt; and choose a model marked &lt;strong&gt;Free&lt;/strong&gt;. I used &lt;strong&gt;DeepSeek V4.1 Flash Free&lt;/strong&gt;. I didn&amp;rsquo;t need an account or a sign-in.&lt;/p&gt;
+&lt;p&gt;Two honest notes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Free models are free for a limited time, so the list changes.&lt;/li&gt;
+&lt;li&gt;Some free models may keep your prompts. Don&amp;rsquo;t paste client code, passwords or API keys into them.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;4-step-4-plan-first-then-build&#34;&gt;4️⃣ Step 4: Plan First, Then Build
+&lt;/h2&gt;&lt;p&gt;Use the &lt;strong&gt;agent dropdown under the chat box&lt;/strong&gt;:&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Agent&lt;/th&gt;
+          &lt;th&gt;What it does&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Plan&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;Explores your project and writes a plan. It doesn&amp;rsquo;t edit your files.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Build&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;Writes code, edits files and runs commands&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;My rule: start in Plan, read the plan, then switch to Build.&lt;/p&gt;
+&lt;h2 id=&#34;-demo-build-the-expense-tracker&#34;&gt;🚀 Demo: Build the Expense Tracker
+&lt;/h2&gt;&lt;p&gt;In Plan mode, paste the same prompt as episode 1:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Plan a simple expense tracker web app using HTML, CSS and JavaScript.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;I want to add an expense with an amount in rupees, a category and a date,
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;see the monthly total, and save everything in the browser&amp;#39;s localStorage.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Keep it in three files.
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Read the plan. If it looks right, switch the dropdown to &lt;strong&gt;Build&lt;/strong&gt; and send: &lt;code&gt;Go ahead and build it.&lt;/code&gt;&lt;/p&gt;
+&lt;h3 id=&#34;-review-every-change&#34;&gt;🔍 Review every change
+&lt;/h3&gt;&lt;p&gt;The review view shows every file the agent created and every line it changed, like a code review. It needs Git: if your folder isn&amp;rsquo;t a Git repository, it shows &amp;ldquo;No tracked changes&amp;rdquo;.&lt;/p&gt;
+&lt;h3 id=&#34;-test-it-in-the-built-in-browser&#34;&gt;🌐 Test it in the built-in browser
+&lt;/h3&gt;&lt;p&gt;You can open the app in the built-in browser without leaving OpenCode. One catch: the built-in preview uses isolated storage, so data saved to localStorage disappears when you refresh. To check that saving works, open &lt;code&gt;index.html&lt;/code&gt; in your normal browser.&lt;/p&gt;
+&lt;h2 id=&#34;-settings-tour&#34;&gt;⚙️ Settings Tour
+&lt;/h2&gt;&lt;p&gt;The video walks through every Settings page. You can change providers, models and app behaviour there without touching a config file. Watch from the Settings chapter in the video for the full tour.&lt;/p&gt;
+&lt;h2 id=&#34;-desktop-app-or-terminal&#34;&gt;🤔 Desktop App or Terminal?
+&lt;/h2&gt;&lt;p&gt;&lt;img src=&#34;https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/desktop_vs_cli.webp&#34;
+	width=&#34;1280&#34;
+	height=&#34;720&#34;
+	srcset=&#34;https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/desktop_vs_cli_hu_891a3674642d8f44.webp 480w, https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/desktop_vs_cli_hu_872a4ad6d299b401.webp 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Desktop app vs terminal: best for, sessions, testing, also good for&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;177&#34;
+		data-flex-basis=&#34;426px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;They&amp;rsquo;re the same agent with the same models, so choose what fits how you work:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Desktop app:&lt;/strong&gt; you want to see and review every change, keep several sessions open and test in one place.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Terminal:&lt;/strong&gt; you live in the command line, work over SSH, or want something lighter.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Plenty of people will use both.&lt;/p&gt;
+&lt;h2 id=&#34;-honest-limits&#34;&gt;⚠️ Honest Limits
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Free models change and have limits.&lt;/strong&gt; If one stops working, pick another.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WSL is recommended for the best Windows experience.&lt;/strong&gt; Native Windows is fine to start (&lt;a class=&#34;link&#34; href=&#34;https://opencode.ai/docs/windows-wsl&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Windows (WSL)&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;OpenCode edits files and runs commands in your project.&lt;/strong&gt; Use Git, or at least a test folder, until you trust it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;-quick-fixes-all-from-this-recording&#34;&gt;🛠️ Quick Fixes (All From This Recording)
+&lt;/h2&gt;&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Problem&lt;/th&gt;
+          &lt;th&gt;Fix&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;ECONNREFUSED&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;The model is pointing at Ollama and Ollama isn&amp;rsquo;t running. Pick a free model, or start Ollama.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&amp;ldquo;I can&amp;rsquo;t build it from here&amp;rdquo;&lt;/td&gt;
+          &lt;td&gt;You&amp;rsquo;re still in Plan mode. Switch the dropdown to Build and send again.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Review says &amp;ldquo;No tracked changes&amp;rdquo;&lt;/td&gt;
+          &lt;td&gt;The folder isn&amp;rsquo;t a Git repository. Click &lt;strong&gt;Create Git repository&lt;/strong&gt;, ideally before you start.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Data gone after refresh in the built-in browser&lt;/td&gt;
+          &lt;td&gt;Its preview uses isolated storage. Open the file in a normal browser.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&amp;ldquo;No longer supports free models&amp;rdquo;&lt;/td&gt;
+          &lt;td&gt;Upgrade to the latest desktop app from &lt;a class=&#34;link&#34; href=&#34;https://opencode.ai/download&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;opencode.ai/download&lt;/a&gt;.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;x64 or ARM64?&lt;/td&gt;
+          &lt;td&gt;Settings → System → About → System type&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;-next-in-the-series&#34;&gt;⏭️ Next in the Series
+&lt;/h2&gt;&lt;p&gt;Next up: &lt;strong&gt;OpenCode + Ollama&lt;/strong&gt;. You&amp;rsquo;ll run a model on your own PC, with no account and no internet, in both the terminal and the desktop app. Subscribe to &lt;a class=&#34;link&#34; href=&#34;https://www.youtube.com/@thecodestreet&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;The Code Street&lt;/a&gt; so you don&amp;rsquo;t miss it.&lt;/p&gt;
+&lt;h2 id=&#34;-sources&#34;&gt;📚 Sources
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://opencode.ai/download&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;OpenCode download&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://opencode.ai/desktop&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;OpenCode desktop app&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://opencode.ai/docs/zen&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Free models (Zen)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://opencode.ai/docs/agents&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Agents: Plan and Build&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://opencode.ai/docs/windows-wsl&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Windows (WSL)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/anomalyco/opencode/releases/tag/v1.19.6&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;v1 to v2 upgrade notes (v1.19.6)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/anomalyco/opencode/releases&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;OpenCode releases&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+        </item>
+        <item>
         <title>How to Use OpenCode on Windows for FREE (Install &#43; First Project)</title>
         <link>https://thecodestreet.dev/post/how-to-use-opencode-on-windows/</link>
         <pubDate>Sat, 28 Nov 2026 11:45:00 +0530</pubDate>
