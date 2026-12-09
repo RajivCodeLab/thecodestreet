@@ -7,7 +7,239 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
         <copyright>The Code Street</copyright>
-        <lastBuildDate>Sun, 22 Nov 2026 03:07:17 +0000</lastBuildDate><atom:link href="https://thecodestreet.dev/categories/local-llms/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Wed, 09 Dec 2026 15:33:53 +0000</lastBuildDate><atom:link href="https://thecodestreet.dev/categories/local-llms/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>I Tested Qwen 4 35B Locally: Is It Worth The Wait?</title>
+        <link>https://thecodestreet.dev/post/qwen-4-35b-local-test/</link>
+        <pubDate>Wed, 09 Dec 2026 21:00:00 +0530</pubDate>
+        
+        <guid>https://thecodestreet.dev/post/qwen-4-35b-local-test/</guid>
+        <description>&lt;img src="https://thecodestreet.dev/post/qwen-4-35b-local-test/cover.png" alt="Featured image of post I Tested Qwen 4 35B Locally: Is It Worth The Wait?" /&gt;&lt;p&gt;I gave &lt;strong&gt;Qwen 4&lt;/strong&gt; four tough challenges, right on my own PC: a trick maths question, a coding problem, a famous logic puzzle, and a startup idea for India.&lt;/p&gt;
+&lt;p&gt;It got the trick question right. It wrote clean, fast code. It solved the twelve-ball puzzle. Then it rated itself &lt;strong&gt;8 out of 10&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;But it took &lt;strong&gt;almost six minutes&lt;/strong&gt;. And that&amp;rsquo;s the real story of Qwen 4.&lt;/p&gt;
+&lt;h2 id=&#34;-watch-the-video&#34;&gt;🎥 Watch the Video
+&lt;/h2&gt;&lt;div class=&#34;video-wrapper&#34;&gt;
+    &lt;iframe loading=&#34;lazy&#34; 
+            src=&#34;https://www.youtube.com/embed/kchvMZ6ULPg&#34; 
+            allowfullscreen 
+            title=&#34;YouTube Video&#34;
+    &gt;
+    &lt;/iframe&gt;
+&lt;/div&gt;
+
+&lt;p&gt;👉 &lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;https://youtu.be/kchvMZ6ULPg&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Watch on YouTube: I Tested Qwen 4 35B Locally&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-there-are-two-qwen-4-models&#34;&gt;🧠 There Are Two Qwen 4 Models
+&lt;/h2&gt;&lt;p&gt;People say &amp;ldquo;Qwen 4&amp;rdquo; for two very different things:&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Model&lt;/th&gt;
+          &lt;th&gt;Released&lt;/th&gt;
+          &lt;th&gt;Open?&lt;/th&gt;
+          &lt;th&gt;How you use it&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Qwen 4 Max&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;Nov 16, 2026&lt;/td&gt;
+          &lt;td&gt;❌ Closed&lt;/td&gt;
+          &lt;td&gt;Alibaba&amp;rsquo;s apps or API only. Around 2.4 trillion parameters.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Qwen 4 35B A3B&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;Dec 3, 2026&lt;/td&gt;
+          &lt;td&gt;✅ Open, Apache 2.0&lt;/td&gt;
+          &lt;td&gt;Free download on Hugging Face. Commercial use allowed.&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;This post is about the open one, the one you can actually run.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;⚠️ &lt;strong&gt;Qwen 4 27B is not out yet.&lt;/strong&gt; If you see a &amp;ldquo;Qwen4-27B&amp;rdquo; download on Hugging Face right now, it isn&amp;rsquo;t from Alibaba. Don&amp;rsquo;t download random files.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;h2 id=&#34;-what-35b-a3b-means&#34;&gt;🏥 What &amp;ldquo;35B A3B&amp;rdquo; Means
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;35B&lt;/strong&gt; = 35 billion parameters in total.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A3B&lt;/strong&gt; = only about 3 billion are &lt;strong&gt;active&lt;/strong&gt; at a time.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Think of a big hospital with 256 specialist doctors. When you walk in, you don&amp;rsquo;t see all of them, only the few who know your problem. Qwen 4 works the same way: for every word, it picks &lt;strong&gt;8 experts plus 1 that is always on duty&lt;/strong&gt;. This is called a &lt;strong&gt;Mixture of Experts&lt;/strong&gt;, and it&amp;rsquo;s why such a big model can still run on a home PC.&lt;/p&gt;
+&lt;p&gt;It also:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;understands &lt;strong&gt;images and video&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;supports a &lt;strong&gt;1 million token&lt;/strong&gt; context window&lt;/li&gt;
+&lt;li&gt;has a &lt;strong&gt;thinking dial&lt;/strong&gt;: off, low, high or extra high&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;-how-good-is-it&#34;&gt;📊 How Good Is It?
+&lt;/h2&gt;&lt;p&gt;Alibaba&amp;rsquo;s own numbers first, so take them with a little salt.&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Benchmark&lt;/th&gt;
+          &lt;th&gt;Qwen 4 35B A3B&lt;/th&gt;
+          &lt;th&gt;Qwen 3.8 Flash Next&lt;/th&gt;
+          &lt;th&gt;Qwen 3.8 27B&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;DeepSWE (fixing real bugs)&lt;/td&gt;
+          &lt;td&gt;&lt;strong&gt;61.8&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;58.7&lt;/td&gt;
+          &lt;td&gt;42.2&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Hardest coding test (FrontierCode)&lt;/td&gt;
+          &lt;td&gt;16&lt;/td&gt;
+          &lt;td&gt;&lt;strong&gt;27&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;—&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;So it beats the bigger Flash Next at fixing real code, but Flash Next is still ahead on terminal tasks and the hardest coding problems.&lt;/p&gt;
+&lt;p&gt;Independent testers agree it&amp;rsquo;s strong. &lt;strong&gt;Artificial Analysis&lt;/strong&gt; gave it &lt;strong&gt;25&lt;/strong&gt; on its Intelligence Index: &lt;strong&gt;#1 of 17&lt;/strong&gt; open models in its size class, where the median is just 11. The closed Qwen 4 Max scores 43, so the free model is good, but not Max level.&lt;/p&gt;
+&lt;h3 id=&#34;the-catch-it-thinks-a-lot&#34;&gt;The catch: it thinks a lot
+&lt;/h3&gt;&lt;p&gt;In those same tests, Qwen 4 wrote about &lt;strong&gt;205,000 tokens per task&lt;/strong&gt;. The median model in its class wrote about &lt;strong&gt;86,000&lt;/strong&gt;. No other model in its class wrote more. You&amp;rsquo;ll see exactly what that means in my test below.&lt;/p&gt;
+&lt;h2 id=&#34;-setup-in-lm-studio-step-by-step&#34;&gt;🛠️ Setup in LM Studio, Step by Step
+&lt;/h2&gt;&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Download LM Studio&lt;/strong&gt; for Windows from &lt;a class=&#34;link&#34; href=&#34;https://lmstudio.ai&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;lmstudio.ai&lt;/a&gt;. I&amp;rsquo;m on version &lt;strong&gt;0.4.30&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Install and open it.&lt;/strong&gt; It offers you a first model. Click &lt;strong&gt;Skip for now&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Turn on Developer Mode&lt;/strong&gt; on the next screen. It unlocks the advanced settings.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Check Settings → Model Defaults.&lt;/strong&gt; My default context length is &lt;strong&gt;8,192&lt;/strong&gt;. That&amp;rsquo;s a safe start. Don&amp;rsquo;t jump to 1 million.&lt;/li&gt;
+&lt;li&gt;Notice that LM Studio updated its llama.cpp runtime by itself, with the note &lt;em&gt;&amp;ldquo;Improve memory guardrail when loading Qwen 4 models&amp;rdquo;&lt;/em&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Open Model Search.&lt;/strong&gt; Qwen 4 35B A3B sits at the top as a staff pick, tagged with Vision, Tool Use and Reasoning.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pick the download size that fits.&lt;/strong&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Version&lt;/th&gt;
+          &lt;th&gt;Size&lt;/th&gt;
+          &lt;th&gt;On my PC&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;4-bit (Q4_K_M)&lt;/td&gt;
+          &lt;td&gt;36.98 GB&lt;/td&gt;
+          &lt;td&gt;✅ Fits, partial GPU offload&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;6-bit (Q6_K)&lt;/td&gt;
+          &lt;td&gt;52.21 GB&lt;/td&gt;
+          &lt;td&gt;❌ &amp;ldquo;Likely too large&amp;rdquo;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;8-bit (Q8_0)&lt;/td&gt;
+          &lt;td&gt;60.90 GB&lt;/td&gt;
+          &lt;td&gt;❌ &amp;ldquo;Likely too large&amp;rdquo;&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;LM Studio tells you before you download whether a version fits. That alone saves a lot of wasted gigabytes.&lt;/p&gt;
+&lt;ol start=&#34;8&#34;&gt;
+&lt;li&gt;&lt;strong&gt;Load the model and say hi.&lt;/strong&gt; It thought for about 5 seconds and replied at about &lt;strong&gt;9 tokens per second&lt;/strong&gt;. Not fast, but it works.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;my-pc&#34;&gt;My PC
+&lt;/h3&gt;&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Part&lt;/th&gt;
+          &lt;th&gt;Spec&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;CPU&lt;/td&gt;
+          &lt;td&gt;AMD Ryzen 7 7700X&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;RAM&lt;/td&gt;
+          &lt;td&gt;32 GB&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;GPU&lt;/td&gt;
+          &lt;td&gt;12 GB VRAM&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The model is far bigger than 12 GB, so only part of it sits on the graphics card and the rest runs from normal RAM. That&amp;rsquo;s why it isn&amp;rsquo;t super fast. But it runs.&lt;/p&gt;
+&lt;p&gt;Below the chat box you get three buttons: &lt;strong&gt;Think&lt;/strong&gt;, the &lt;strong&gt;reasoning level&lt;/strong&gt;, and &lt;strong&gt;Vision&lt;/strong&gt;. I kept reasoning on &lt;strong&gt;High&lt;/strong&gt; for this test.&lt;/p&gt;
+&lt;h2 id=&#34;-the-test-four-challenges-in-one-prompt&#34;&gt;🧪 The Test: Four Challenges in One Prompt
+&lt;/h2&gt;&lt;p&gt;I pasted one prompt with four challenges and asked it to think carefully, not guess, and rate itself out of ten. You can open the thinking panel and watch it work. Right away, it spotted the trap in question one.&lt;/p&gt;
+&lt;h3 id=&#34;1-the-bat-and-ball-trick&#34;&gt;1️⃣ The bat and ball trick
+&lt;/h3&gt;&lt;p&gt;&lt;em&gt;A bat and ball cost ₹110 together. The bat costs ₹100 more than the ball.&lt;/em&gt; Most people say the ball is ₹10.&lt;/p&gt;
+&lt;p&gt;Qwen 4 said &lt;strong&gt;ball ₹5, bat ₹105&lt;/strong&gt;. ✅ Correct, and it explained why ₹10 is wrong: the difference would only be ₹90.&lt;/p&gt;
+&lt;h3 id=&#34;2-longest-substring-without-repeating-characters-on&#34;&gt;2️⃣ Longest substring without repeating characters, O(n)
+&lt;/h3&gt;&lt;p&gt;It wrote a JavaScript &lt;strong&gt;sliding window&lt;/strong&gt; with a map of where each character was last seen. The code is clean, and it pointed out the one check (&lt;code&gt;prev &amp;gt;= start&lt;/code&gt;) that makes it work. It also said honestly that it can&amp;rsquo;t run code, so it traced it by hand. ✅&lt;/p&gt;
+&lt;h3 id=&#34;3-the-twelve-ball-puzzle&#34;&gt;3️⃣ The twelve-ball puzzle
+&lt;/h3&gt;&lt;p&gt;&lt;em&gt;Twelve balls, one is heavier or lighter, only three weighings.&lt;/em&gt; It gave a full plan for every case, and each branch also tells you whether the odd ball is heavy or light. I checked the branches. ✅ Correct.&lt;/p&gt;
+&lt;h3 id=&#34;4-a-100-crore-startup-idea-for-india&#34;&gt;4️⃣ A ₹100 crore startup idea for India
+&lt;/h3&gt;&lt;p&gt;It suggested &lt;strong&gt;Claimshield&lt;/strong&gt;, an AI tool that helps Indian hospitals avoid insurance claim rejections, including Ayushman Bharat claims. What I liked: it &lt;strong&gt;refused to make up a rejection rate&lt;/strong&gt;, because it didn&amp;rsquo;t have a verified number.&lt;/p&gt;
+&lt;h3 id=&#34;the-self-rating-810&#34;&gt;The self-rating: 8/10
+&lt;/h3&gt;&lt;p&gt;It docked points because it couldn&amp;rsquo;t run the code, and because the startup numbers are estimates, not research. That&amp;rsquo;s an honest answer.&lt;/p&gt;
+&lt;h3 id=&#34;the-numbers&#34;&gt;The numbers
+&lt;/h3&gt;&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Metric&lt;/th&gt;
+          &lt;th&gt;Result&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Output tokens&lt;/td&gt;
+          &lt;td&gt;5,025&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Speed&lt;/td&gt;
+          &lt;td&gt;14.6 tokens/sec&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Time to first token&lt;/td&gt;
+          &lt;td&gt;~14 seconds&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Total time&lt;/td&gt;
+          &lt;td&gt;~6 minutes&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;-honest-verdict&#34;&gt;⚖️ Honest Verdict
+&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Good at&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Reasoning, coding and puzzles&lt;/li&gt;
+&lt;li&gt;Being honest when it isn&amp;rsquo;t sure&lt;/li&gt;
+&lt;li&gt;Reading images&lt;/li&gt;
+&lt;li&gt;Running on a normal PC, free, even for commercial use&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Not so good at&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Speed: it thinks a lot, so answers are slow on home hardware&lt;/li&gt;
+&lt;li&gt;Download size: about 37 GB for the 4-bit version&lt;/li&gt;
+&lt;li&gt;The hardest coding and terminal tasks, where bigger models still win&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;My tip:&lt;/strong&gt; use the reasoning menu. Set it to &lt;strong&gt;Low&lt;/strong&gt; for quick questions and keep &lt;strong&gt;High&lt;/strong&gt; for hard problems like these.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;So, is it worth the wait?&lt;/strong&gt; If you want a free, private AI on your own computer, Qwen 4 35B A3B is the best option in its size right now. Just give it time to think.&lt;/p&gt;
+&lt;h2 id=&#34;-your-turn&#34;&gt;💬 Your Turn
+&lt;/h2&gt;&lt;p&gt;What should I ask Qwen 4 next? Drop your toughest question in the &lt;a class=&#34;link&#34; href=&#34;https://youtu.be/kchvMZ6ULPg&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;YouTube comments&lt;/a&gt;, and I&amp;rsquo;ll test the best ones.&lt;/p&gt;
+&lt;p&gt;If you want to turn a local model into a free coding agent, start with my &lt;a class=&#34;link&#34; href=&#34;https://thecodestreet.dev/post/how-to-use-opencode-on-windows/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;OpenCode on Windows guide&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;-sources&#34;&gt;📚 Sources
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;My own test recording (setup, sizes, answers, speed and token numbers)&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://huggingface.co/Qwen/Qwen4-35B-A3B&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Qwen4-35B-A3B model card on Hugging Face&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://artificialanalysis.ai/models/qwen4-35b-a3b&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Artificial Analysis: Qwen4-35B-A3B&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://lmstudio.ai&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;LM Studio&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+        </item>
+        <item>
         <title>Hermes Desktop Full Guide: Every Setting Explained (5 You Must Change Today)</title>
         <link>https://thecodestreet.dev/post/hermes-desktop-settings-explained/</link>
         <pubDate>Sun, 22 Nov 2026 08:30:00 +0530</pubDate>

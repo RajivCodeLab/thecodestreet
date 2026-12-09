@@ -2,22 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://thecodestreet.dev/categories/ai-tools/</loc>
+    <lastmod>2026-12-09T15:33:53+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://thecodestreet.dev/tags/alibaba-qwen/</loc>
+    <lastmod>2026-12-09T15:33:53+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://thecodestreet.dev/categories/</loc>
+    <lastmod>2026-12-09T15:33:53+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://thecodestreet.dev/post/qwen-4-35b-local-test/</loc>
+    <lastmod>2026-12-09T15:33:53+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://thecodestreet.dev/tags/lm-studio/</loc>
+    <lastmod>2026-12-09T15:33:53+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://thecodestreet.dev/tags/local-llm/</loc>
+    <lastmod>2026-12-09T15:33:53+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://thecodestreet.dev/categories/local-llms/</loc>
+    <lastmod>2026-12-09T15:33:53+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://thecodestreet.dev/tags/open-source-ai/</loc>
+    <lastmod>2026-12-09T15:33:53+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://thecodestreet.dev/tags/qwen-4/</loc>
+    <lastmod>2026-12-09T15:33:53+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://thecodestreet.dev/tags/qwen4-35b-a3b/</loc>
+    <lastmod>2026-12-09T15:33:53+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://thecodestreet.dev/tags/run-ai-locally/</loc>
+    <lastmod>2026-12-09T15:33:53+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://thecodestreet.dev/tags/</loc>
+    <lastmod>2026-12-09T15:33:53+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url><url>
     <loc>https://thecodestreet.dev/categories/ai-coding/</loc>
     <lastmod>2026-12-02T21:07:16+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
     <loc>https://thecodestreet.dev/tags/ai-coding-agent/</loc>
-    <lastmod>2026-12-02T21:07:16+05:30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://thecodestreet.dev/categories/ai-tools/</loc>
-    <lastmod>2026-12-02T21:07:16+05:30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://thecodestreet.dev/categories/</loc>
     <lastmod>2026-12-02T21:07:16+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -43,11 +93,6 @@
     <priority>0.5</priority>
   </url><url>
     <loc>https://thecodestreet.dev/tags/opencode-desktop/</loc>
-    <lastmod>2026-12-02T21:07:16+05:30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://thecodestreet.dev/tags/</loc>
     <lastmod>2026-12-02T21:07:16+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -128,11 +173,6 @@
     <priority>0.5</priority>
   </url><url>
     <loc>https://thecodestreet.dev/post/hermes-desktop-settings-explained/</loc>
-    <lastmod>2026-11-22T03:07:17+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://thecodestreet.dev/categories/local-llms/</loc>
     <lastmod>2026-11-22T03:07:17+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

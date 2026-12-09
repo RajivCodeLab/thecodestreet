@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <link rel="stylesheet" href="/css/custom.css"><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="I ran Alibaba's new open Qwen 4 35B A3B on my own PC with LM Studio and gave it four tough challenges. It rated itself 8/10, but took almost six minutes. Full setup, benchmarks and honest verdict.">
+<meta name="keywords" content="qwen 4, qwen 4 35b, qwen4-35b-a3b, qwen 4 local, qwen 4 lm studio, how to run qwen 4 locally, qwen 4 benchmarks, qwen 4 27b"><title>Qwen 4 35B A3B Local Test in LM Studio: Setup, 4 Challenges, Real Speed (2026)</title>
+
+<link rel='canonical' href='https://thecodestreet.dev/post/qwen-4-35b-local-test/'>
+
+<link rel="stylesheet" href="/scss/style.min.86afb6925d63f7c383f64abfa5b01183a2ad21c91d72cb626559e001e899e65c.css"><meta property='og:title' content="Qwen 4 35B A3B Local Test in LM Studio: Setup, 4 Challenges, Real Speed (2026)">
+<meta property='og:description' content="I ran Alibaba's new open Qwen 4 35B A3B on my own PC with LM Studio and gave it four tough challenges. It rated itself 8/10, but took almost six minutes. Full setup, benchmarks and honest verdict.">
+<meta property='og:url' content='https://thecodestreet.dev/post/qwen-4-35b-local-test/'>
+<meta property='og:site_name' content='The Code Street'>
+<meta property='og:type' content='article'>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta property='article:section' content='Post' /><meta property='article:tag' content='Qwen 4' /><meta property='article:tag' content='Qwen4-35B-A3B' /><meta property='article:tag' content='LM Studio' /><meta property='article:tag' content='Local LLM' /><meta property='article:tag' content='Run AI Locally' /><meta property='article:tag' content='Open Source AI' /><meta property='article:tag' content='Alibaba Qwen' /><meta property='article:published_time' content='2026-12-09T21:00:00&#43;05:30'/><meta property='article:modified_time' content='2026-12-09T15:33:53&#43;00:00'/><meta property='og:image' content='https://thecodestreet.dev/post/qwen-4-35b-local-test/cover.png' />
+<meta name="twitter:title" content="Qwen 4 35B A3B Local Test in LM Studio: Setup, 4 Challenges, Real Speed (2026)">
+<meta name="twitter:description" content="I ran Alibaba's new open Qwen 4 35B A3B on my own PC with LM Studio and gave it four tough challenges. It rated itself 8/10, but took almost six minutes. Full setup, benchmarks and honest verdict."><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://thecodestreet.dev/post/qwen-4-35b-local-test/cover.png' />
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-7EVB34BL08"></script>
+      <script>
+        var doNotTrack = false;
+        if ( false ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-7EVB34BL08');
+        }
+      </script><link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@id":"https://thecodestreet.dev/post/qwen-4-35b-local-test/#article","@type":"BlogPosting","about":[{"@type":"Thing","name":"Qwen 4"},{"@type":"Thing","name":"Qwen4-35B-A3B"},{"@type":"Thing","name":"LM Studio"},{"@type":"Thing","name":"Local LLM"},{"@type":"Thing","name":"Run AI Locally"},{"@type":"Thing","name":"Open Source AI"},{"@type":"Thing","name":"Alibaba Qwen"}],"articleSection":"Local LLMs","author":{"@id":"https://thecodestreet.dev/about/#person","@type":"Person","name":"Rajiv Lochan Sharma","url":"https://thecodestreet.dev/about/"},"dateModified":"2026-12-09T15:33:53Z","datePublished":"2026-12-09T21:00:00+05:30","description":"I ran Alibaba's new open Qwen 4 35B A3B on my own PC with LM Studio and gave it four tough challenges. It rated itself 8/10, but took almost six minutes. Full setup, benchmarks and honest verdict.","headline":"I Tested Qwen 4 35B Locally: Is It Worth The Wait?","image":"https://thecodestreet.dev/post/qwen-4-35b-local-test/cover.png","inLanguage":"en","isPartOf":{"@id":"https://thecodestreet.dev/#website"},"keywords":"qwen 4, qwen 4 35b, qwen4-35b-a3b, qwen 4 local, qwen 4 lm studio, how to run qwen 4 locally, qwen 4 benchmarks, qwen 4 27b","mainEntityOfPage":"https://thecodestreet.dev/post/qwen-4-35b-local-test/","publisher":{"@id":"https://thecodestreet.dev/#organization"},"wordCount":1186},{"@id":"https://thecodestreet.dev/#organization","@type":"Organization","founder":{"@id":"https://thecodestreet.dev/about/#person"},"logo":"https://thecodestreet.dev/img/logo_hu_3a37d9dbae6062.webp","name":"The Code Street","sameAs":["https://www.youtube.com/@TheCodeStreet","https://github.com/rajivcodelab","https://www.linkedin.com/in/rjvranjan80","https://facebook.com/thecodestreet"],"url":"https://thecodestreet.dev/"},{"@id":"https://thecodestreet.dev/about/#person","@type":"Person","alternateName":"Rajiv Sharma","image":"https://thecodestreet.dev/img/logo_hu_3a37d9dbae6062.webp","jobTitle":"Software Engineer","knowsAbout":["AI agents","Large language models","Local LLMs","Ollama","Semantic Kernel","Microsoft Agent Framework","AI coding tools","C#",".NET","Azure","React"],"name":"Rajiv Lochan Sharma","sameAs":["https://www.youtube.com/@TheCodeStreet","https://github.com/rajivcodelab","https://www.linkedin.com/in/rjvranjan80","https://facebook.com/thecodestreet"],"url":"https://thecodestreet.dev/about/","worksFor":{"@id":"https://thecodestreet.dev/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://thecodestreet.dev/","name":"Home","position":1},{"@type":"ListItem","item":"https://thecodestreet.dev/post/","name":"Tutorials","position":2},{"@type":"ListItem","item":"https://thecodestreet.dev/categories/local-llms/","name":"Local LLMs","position":3},{"@type":"ListItem","item":"https://thecodestreet.dev/post/qwen-4-35b-local-test/","name":"I Tested Qwen 4 35B Locally: Is It Worth The Wait?","position":4}]},{"@type":"VideoObject","author":{"@id":"https://thecodestreet.dev/about/#person"},"contentUrl":"https://www.youtube.com/watch?v=kchvMZ6ULPg","description":"I ran Alibaba's new open Qwen 4 35B A3B on my own PC with LM Studio and gave it four tough challenges. It rated itself 8/10, but took almost six minutes. Full setup, benchmarks and honest verdict.","embedUrl":"https://www.youtube.com/embed/kchvMZ6ULPg","name":"I Tested Qwen 4 35B Locally: Is It Worth The Wait?","thumbnailUrl":"https://i.ytimg.com/vi/kchvMZ6ULPg/hqdefault.jpg","uploadDate":"2026-12-09"}]}
+</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            localStorage.setItem(colorSchemeKey, "dark");
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+
+        <a class="cs-skip" href="#content">Skip to content</a>
+        <header class="cs-header" id="cs-header">
+    <div class="cs-header__inner">
+        <a class="cs-brand" href="/" aria-label="The Code Street home"><img src="/img/logo_hu_2cd295f811d27b71.png" width="96" height="96" alt="The Code Street logo">
+            <span>The <em>Code</em> Street</span>
+        </a>
+
+        <nav class="cs-nav" id="cs-nav" aria-label="Main">
+            <ul>
+                <li>
+                    <a class="cs-nav__link is-active" href="/post/" aria-current="page">Tutorials</a>
+                </li>
+                <li>
+                    <a class="cs-nav__link" href="/categories/">Topics</a>
+                </li>
+                <li>
+                    <a class="cs-nav__link" href="/videos/">Videos</a>
+                </li>
+                <li>
+                    <a class="cs-nav__link" href="/projects/">Projects</a>
+                </li>
+                <li>
+                    <a class="cs-nav__link" href="https://shop.thecodestreet.dev/" target="_blank" rel="noopener">Shop<svg class="cs-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </li>
+                <li>
+                    <a class="cs-nav__link" href="/about/">About</a>
+                </li>
+            </ul>
+            <a class="cs-btn cs-btn--youtube cs-nav__cta" href="https://www.youtube.com/@TheCodeStreet?sub_confirmation=1" target="_blank" rel="noopener">
+                <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-youtube"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></svg><span>Subscribe</span>
+            </a>
+        </nav>
+
+        <div class="cs-header__actions">
+            <a class="cs-iconbtn" href="/search/" aria-label="Search tutorials"><svg class="cs-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
+            <button class="cs-iconbtn cs-nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="cs-nav">
+                <span class="cs-nav-toggle__open"><svg class="cs-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span>
+                <span class="cs-nav-toggle__close"><svg class="cs-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+            </button>
+        </div>
+    </div>
+    <div class="cs-progress" aria-hidden="true"><span></span></div>
+</header>
+
+        <div class="cs-shell ">
+            <main id="content" class="main cs-main">
+    <article class="has-image main-article">
+    <header class="article-header">
+        <div class="article-image">
+            <a href="/post/qwen-4-35b-local-test/">
+                <img src="/post/qwen-4-35b-local-test/cover_hu_b8664f178d014ed4.png"
+                        srcset="/post/qwen-4-35b-local-test/cover_hu_b8664f178d014ed4.png 800w, /post/qwen-4-35b-local-test/cover_hu_8771f5243784d9d6.png 1600w"
+                        width="800" 
+                        height="450" 
+                        loading="lazy"
+                        alt="Featured image of post I Tested Qwen 4 35B Locally: Is It Worth The Wait?" />
+                
+            </a>
+        </div>
+    
+
+    
+<div class="article-details">
+    
+    <header class="article-category">
+        
+            <a href="/categories/local-llms/" >
+                Local LLMs
+            </a>
+        
+            <a href="/categories/ai-tools/" >
+                AI Tools
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h1 class="article-title">
+            <a href="/post/qwen-4-35b-local-test/">I Tested Qwen 4 35B Locally: Is It Worth The Wait?</a>
+        </h1>
+
+        
+        <p class="article-subtitle">
+            I ran Alibaba&#39;s new open Qwen 4 35B A3B on my own PC with LM Studio and gave it four tough challenges. It rated itself 8/10, but took almost six minutes. Full setup, benchmarks and honest verdict.
+        </p>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time">
+        <div class="article-author">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+            <span>By <a href="/about/" rel="author">Rajiv Lochan Sharma</a></span>
+        </div>
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime="2026-12-09T21:00:00&#43;05:30">Dec 09, 2026</time>
+            </div>
+        
+
+        
+
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <time class="article-time--reading">
+                    6 minute read
+                </time>
+            </div>
+        
+    </footer>
+    
+
+    
+</div>
+
+</header>
+
+    <section class="article-content">
+    
+    
+    <p>I gave <strong>Qwen 4</strong> four tough challenges, right on my own PC: a trick maths question, a coding problem, a famous logic puzzle, and a startup idea for India.</p>
+<p>It got the trick question right. It wrote clean, fast code. It solved the twelve-ball puzzle. Then it rated itself <strong>8 out of 10</strong>.</p>
+<p>But it took <strong>almost six minutes</strong>. And that&rsquo;s the real story of Qwen 4.</p>
+<h2 id="-watch-the-video">🎥 Watch the Video
+</h2><div class="video-wrapper">
+    <iframe loading="lazy" 
+            src="https://www.youtube.com/embed/kchvMZ6ULPg" 
+            allowfullscreen 
+            title="YouTube Video"
+    >
+    </iframe>
+</div>
+
+<p>👉 <strong><a class="link" href="https://youtu.be/kchvMZ6ULPg"  target="_blank" rel="noopener"
+    >Watch on YouTube: I Tested Qwen 4 35B Locally</a></strong></p>
+<hr>
+<h2 id="-there-are-two-qwen-4-models">🧠 There Are Two Qwen 4 Models
+</h2><p>People say &ldquo;Qwen 4&rdquo; for two very different things:</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>Model</th>
+          <th>Released</th>
+          <th>Open?</th>
+          <th>How you use it</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Qwen 4 Max</strong></td>
+          <td>Nov 16, 2026</td>
+          <td>❌ Closed</td>
+          <td>Alibaba&rsquo;s apps or API only. Around 2.4 trillion parameters.</td>
+      </tr>
+      <tr>
+          <td><strong>Qwen 4 35B A3B</strong></td>
+          <td>Dec 3, 2026</td>
+          <td>✅ Open, Apache 2.0</td>
+          <td>Free download on Hugging Face. Commercial use allowed.</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>This post is about the open one, the one you can actually run.</p>
+<blockquote>
+<p>⚠️ <strong>Qwen 4 27B is not out yet.</strong> If you see a &ldquo;Qwen4-27B&rdquo; download on Hugging Face right now, it isn&rsquo;t from Alibaba. Don&rsquo;t download random files.</p></blockquote>
+<h2 id="-what-35b-a3b-means">🏥 What &ldquo;35B A3B&rdquo; Means
+</h2><ul>
+<li><strong>35B</strong> = 35 billion parameters in total.</li>
+<li><strong>A3B</strong> = only about 3 billion are <strong>active</strong> at a time.</li>
+</ul>
+<p>Think of a big hospital with 256 specialist doctors. When you walk in, you don&rsquo;t see all of them, only the few who know your problem. Qwen 4 works the same way: for every word, it picks <strong>8 experts plus 1 that is always on duty</strong>. This is called a <strong>Mixture of Experts</strong>, and it&rsquo;s why such a big model can still run on a home PC.</p>
+<p>It also:</p>
+<ul>
+<li>understands <strong>images and video</strong></li>
+<li>supports a <strong>1 million token</strong> context window</li>
+<li>has a <strong>thinking dial</strong>: off, low, high or extra high</li>
+</ul>
+<h2 id="-how-good-is-it">📊 How Good Is It?
+</h2><p>Alibaba&rsquo;s own numbers first, so take them with a little salt.</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>Benchmark</th>
+          <th>Qwen 4 35B A3B</th>
+          <th>Qwen 3.8 Flash Next</th>
+          <th>Qwen 3.8 27B</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>DeepSWE (fixing real bugs)</td>
+          <td><strong>61.8</strong></td>
+          <td>58.7</td>
+          <td>42.2</td>
+      </tr>
+      <tr>
+          <td>Hardest coding test (FrontierCode)</td>
+          <td>16</td>
+          <td><strong>27</strong></td>
+          <td>—</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>So it beats the bigger Flash Next at fixing real code, but Flash Next is still ahead on terminal tasks and the hardest coding problems.</p>
+<p>Independent testers agree it&rsquo;s strong. <strong>Artificial Analysis</strong> gave it <strong>25</strong> on its Intelligence Index: <strong>#1 of 17</strong> open models in its size class, where the median is just 11. The closed Qwen 4 Max scores 43, so the free model is good, but not Max level.</p>
+<h3 id="the-catch-it-thinks-a-lot">The catch: it thinks a lot
+</h3><p>In those same tests, Qwen 4 wrote about <strong>205,000 tokens per task</strong>. The median model in its class wrote about <strong>86,000</strong>. No other model in its class wrote more. You&rsquo;ll see exactly what that means in my test below.</p>
+<h2 id="-setup-in-lm-studio-step-by-step">🛠️ Setup in LM Studio, Step by Step
+</h2><ol>
+<li><strong>Download LM Studio</strong> for Windows from <a class="link" href="https://lmstudio.ai"  target="_blank" rel="noopener"
+    >lmstudio.ai</a>. I&rsquo;m on version <strong>0.4.30</strong>.</li>
+<li><strong>Install and open it.</strong> It offers you a first model. Click <strong>Skip for now</strong>.</li>
+<li><strong>Turn on Developer Mode</strong> on the next screen. It unlocks the advanced settings.</li>
+<li><strong>Check Settings → Model Defaults.</strong> My default context length is <strong>8,192</strong>. That&rsquo;s a safe start. Don&rsquo;t jump to 1 million.</li>
+<li>Notice that LM Studio updated its llama.cpp runtime by itself, with the note <em>&ldquo;Improve memory guardrail when loading Qwen 4 models&rdquo;</em>.</li>
+<li><strong>Open Model Search.</strong> Qwen 4 35B A3B sits at the top as a staff pick, tagged with Vision, Tool Use and Reasoning.</li>
+<li><strong>Pick the download size that fits.</strong></li>
+</ol>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>Version</th>
+          <th>Size</th>
+          <th>On my PC</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>4-bit (Q4_K_M)</td>
+          <td>36.98 GB</td>
+          <td>✅ Fits, partial GPU offload</td>
+      </tr>
+      <tr>
+          <td>6-bit (Q6_K)</td>
+          <td>52.21 GB</td>
+          <td>❌ &ldquo;Likely too large&rdquo;</td>
+      </tr>
+      <tr>
+          <td>8-bit (Q8_0)</td>
+          <td>60.90 GB</td>
+          <td>❌ &ldquo;Likely too large&rdquo;</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>LM Studio tells you before you download whether a version fits. That alone saves a lot of wasted gigabytes.</p>
+<ol start="8">
+<li><strong>Load the model and say hi.</strong> It thought for about 5 seconds and replied at about <strong>9 tokens per second</strong>. Not fast, but it works.</li>
+</ol>
+<h3 id="my-pc">My PC
+</h3><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>Part</th>
+          <th>Spec</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>CPU</td>
+          <td>AMD Ryzen 7 7700X</td>
+      </tr>
+      <tr>
+          <td>RAM</td>
+          <td>32 GB</td>
+      </tr>
+      <tr>
+          <td>GPU</td>
+          <td>12 GB VRAM</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>The model is far bigger than 12 GB, so only part of it sits on the graphics card and the rest runs from normal RAM. That&rsquo;s why it isn&rsquo;t super fast. But it runs.</p>
+<p>Below the chat box you get three buttons: <strong>Think</strong>, the <strong>reasoning level</strong>, and <strong>Vision</strong>. I kept reasoning on <strong>High</strong> for this test.</p>
+<h2 id="-the-test-four-challenges-in-one-prompt">🧪 The Test: Four Challenges in One Prompt
+</h2><p>I pasted one prompt with four challenges and asked it to think carefully, not guess, and rate itself out of ten. You can open the thinking panel and watch it work. Right away, it spotted the trap in question one.</p>
+<h3 id="1-the-bat-and-ball-trick">1️⃣ The bat and ball trick
+</h3><p><em>A bat and ball cost ₹110 together. The bat costs ₹100 more than the ball.</em> Most people say the ball is ₹10.</p>
+<p>Qwen 4 said <strong>ball ₹5, bat ₹105</strong>. ✅ Correct, and it explained why ₹10 is wrong: the difference would only be ₹90.</p>
+<h3 id="2-longest-substring-without-repeating-characters-on">2️⃣ Longest substring without repeating characters, O(n)
+</h3><p>It wrote a JavaScript <strong>sliding window</strong> with a map of where each character was last seen. The code is clean, and it pointed out the one check (<code>prev &gt;= start</code>) that makes it work. It also said honestly that it can&rsquo;t run code, so it traced it by hand. ✅</p>
+<h3 id="3-the-twelve-ball-puzzle">3️⃣ The twelve-ball puzzle
+</h3><p><em>Twelve balls, one is heavier or lighter, only three weighings.</em> It gave a full plan for every case, and each branch also tells you whether the odd ball is heavy or light. I checked the branches. ✅ Correct.</p>
+<h3 id="4-a-100-crore-startup-idea-for-india">4️⃣ A ₹100 crore startup idea for India
+</h3><p>It suggested <strong>Claimshield</strong>, an AI tool that helps Indian hospitals avoid insurance claim rejections, including Ayushman Bharat claims. What I liked: it <strong>refused to make up a rejection rate</strong>, because it didn&rsquo;t have a verified number.</p>
+<h3 id="the-self-rating-810">The self-rating: 8/10
+</h3><p>It docked points because it couldn&rsquo;t run the code, and because the startup numbers are estimates, not research. That&rsquo;s an honest answer.</p>
+<h3 id="the-numbers">The numbers
+</h3><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>Metric</th>
+          <th>Result</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Output tokens</td>
+          <td>5,025</td>
+      </tr>
+      <tr>
+          <td>Speed</td>
+          <td>14.6 tokens/sec</td>
+      </tr>
+      <tr>
+          <td>Time to first token</td>
+          <td>~14 seconds</td>
+      </tr>
+      <tr>
+          <td>Total time</td>
+          <td>~6 minutes</td>
+      </tr>
+  </tbody>
+</table></div>
+<h2 id="-honest-verdict">⚖️ Honest Verdict
+</h2><p><strong>Good at</strong></p>
+<ul>
+<li>Reasoning, coding and puzzles</li>
+<li>Being honest when it isn&rsquo;t sure</li>
+<li>Reading images</li>
+<li>Running on a normal PC, free, even for commercial use</li>
+</ul>
+<p><strong>Not so good at</strong></p>
+<ul>
+<li>Speed: it thinks a lot, so answers are slow on home hardware</li>
+<li>Download size: about 37 GB for the 4-bit version</li>
+<li>The hardest coding and terminal tasks, where bigger models still win</li>
+</ul>
+<p><strong>My tip:</strong> use the reasoning menu. Set it to <strong>Low</strong> for quick questions and keep <strong>High</strong> for hard problems like these.</p>
+<p><strong>So, is it worth the wait?</strong> If you want a free, private AI on your own computer, Qwen 4 35B A3B is the best option in its size right now. Just give it time to think.</p>
+<h2 id="-your-turn">💬 Your Turn
+</h2><p>What should I ask Qwen 4 next? Drop your toughest question in the <a class="link" href="https://youtu.be/kchvMZ6ULPg"  target="_blank" rel="noopener"
+    >YouTube comments</a>, and I&rsquo;ll test the best ones.</p>
+<p>If you want to turn a local model into a free coding agent, start with my <a class="link" href="https://thecodestreet.dev/post/how-to-use-opencode-on-windows/"  target="_blank" rel="noopener"
+    >OpenCode on Windows guide</a>.</p>
+<h2 id="-sources">📚 Sources
+</h2><ul>
+<li>My own test recording (setup, sizes, answers, speed and token numbers)</li>
+<li><a class="link" href="https://huggingface.co/Qwen/Qwen4-35B-A3B"  target="_blank" rel="noopener"
+    >Qwen4-35B-A3B model card on Hugging Face</a></li>
+<li><a class="link" href="https://artificialanalysis.ai/models/qwen4-35b-a3b"  target="_blank" rel="noopener"
+    >Artificial Analysis: Qwen4-35B-A3B</a></li>
+<li><a class="link" href="https://lmstudio.ai"  target="_blank" rel="noopener"
+    >LM Studio</a></li>
+</ul>
+
+</section>
+
+
+    
+        <aside class="cs-post-cta">
+    
+    <div class="cs-post-cta-text">
+        <h2>Enjoyed this tutorial?</h2>
+        <p>
+            I publish step-by-step AI videos on YouTube: AI agents, local LLMs and AI coding tools.
+            Subscribe so you don't miss the next one, and join 4,900&#43; other developers.
+        </p>
+        <div class="cs-hero-actions">
+            
+<a class="cs-btn cs-btn--youtube" href="https://www.youtube.com/@TheCodeStreet?sub_confirmation=1" target="_blank" rel="noopener">
+    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-youtube"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></svg>
+    <span>Subscribe on YouTube</span>
+</a>
+
+            <a class="cs-btn cs-btn--ghost" href="/videos/">More videos</a>
+        </div>
+    </div>
+</aside>
+
+    
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/qwen-4/">Qwen 4</a>
+        
+            <a href="/tags/qwen4-35b-a3b/">Qwen4-35B-A3B</a>
+        
+            <a href="/tags/lm-studio/">LM Studio</a>
+        
+            <a href="/tags/local-llm/">Local LLM</a>
+        
+            <a href="/tags/run-ai-locally/">Run AI Locally</a>
+        
+            <a href="/tags/open-source-ai/">Open Source AI</a>
+        
+            <a href="/tags/alibaba-qwen/">Alibaba Qwen</a>
+        
+    </section>
+
+
+    <section class="article-lastmod">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+        <span>
+            Last updated on Dec 09, 2026 15:33 IST
+        </span>
+    </section></footer>
+
+
+    
+</article>
+
+    
+
+    
+<aside class="cs-related" aria-labelledby="cs-related-title">
+    <h2 id="cs-related-title">Keep learning</h2>
+    <div class="cs-grid cs-grid--related">
+        <article class="cs-card cs-card--default">
+    <a class="cs-card__media" href="/post/how-to-use-opencode-desktop-on-windows/" tabindex="-1" aria-hidden="true"><img src="/post/how-to-use-opencode-desktop-on-windows/cover_hu_65d3395d8d362d8e.png"
+                srcset="/post/how-to-use-opencode-desktop-on-windows/cover_hu_65d3395d8d362d8e.png 640w, /post/how-to-use-opencode-desktop-on-windows/cover.png 1280w"
+                sizes="(min-width: 1000px) 380px, (min-width: 640px) 50vw, 100vw" width="640" height="360"
+                loading="lazy" alt="How to Use OpenCode Desktop on Windows: Build an App Without the Terminal (FREE)">
+    </a>
+    <div class="cs-card__body">
+        <div class="cs-tags"><a class="cs-tag" href="/categories/ai-tools/">AI Tools</a><a class="cs-tag" href="/categories/ai-coding/">AI Coding</a>
+        </div>
+        <h3 class="cs-card__title"><a href="/post/how-to-use-opencode-desktop-on-windows/">How to Use OpenCode Desktop on Windows: Build an App Without the Terminal (FREE)</a></h3><p class="cs-card__desc">Install the OpenCode desktop app on Windows, pick a free model with no account, plan and build an app without typing a single command, then review and test it. Plus the real problems I hit and how to fix them.</p>
+        <div class="cs-meta">
+            <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg><time datetime="2026-12-02">Dec 02, 2026</time></span>
+            <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+5 min read</span>
+        </div>
+    </div>
+</article>
+
+        <article class="cs-card cs-card--default">
+    <a class="cs-card__media" href="/post/how-to-use-opencode-on-windows/" tabindex="-1" aria-hidden="true"><img src="/post/how-to-use-opencode-on-windows/cover_hu_c32a9ce11b222000.png"
+                srcset="/post/how-to-use-opencode-on-windows/cover_hu_c32a9ce11b222000.png 640w, /post/how-to-use-opencode-on-windows/cover.png 1280w"
+                sizes="(min-width: 1000px) 380px, (min-width: 640px) 50vw, 100vw" width="640" height="360"
+                loading="lazy" alt="How to Use OpenCode on Windows for FREE (Install &#43; First Project)">
+    </a>
+    <div class="cs-card__body">
+        <div class="cs-tags"><a class="cs-tag" href="/categories/ai-tools/">AI Tools</a><a class="cs-tag" href="/categories/ai-coding/">AI Coding</a>
+        </div>
+        <h3 class="cs-card__title"><a href="/post/how-to-use-opencode-on-windows/">How to Use OpenCode on Windows for FREE (Install &#43; First Project)</a></h3><p class="cs-card__desc">Install OpenCode V2 on Windows 11 the right way (@opencode/cli, not the old opencode-ai package), connect a free AI model, and build an expense tracker from one prompt. Plan vs Build, shortcuts and quick fixes.</p>
+        <div class="cs-meta">
+            <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg><time datetime="2026-11-28">Nov 28, 2026</time></span>
+            <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+6 min read</span>
+        </div>
+    </div>
+</article>
+
+        <article class="cs-card cs-card--default">
+    <a class="cs-card__media" href="/post/how-to-connect-vidiq-to-claude/" tabindex="-1" aria-hidden="true"><img src="/post/how-to-connect-vidiq-to-claude/cover_hu_85ac6965da179afe.png"
+                srcset="/post/how-to-connect-vidiq-to-claude/cover_hu_85ac6965da179afe.png 640w, /post/how-to-connect-vidiq-to-claude/cover.png 1280w"
+                sizes="(min-width: 1000px) 380px, (min-width: 640px) 50vw, 100vw" width="640" height="360"
+                loading="lazy" alt="How to Connect vidIQ to Claude (Free Plan, Step-by-Step Setup)">
+    </a>
+    <div class="cs-card__body">
+        <div class="cs-tags"><a class="cs-tag" href="/categories/ai-tools/">AI Tools</a><a class="cs-tag" href="/categories/youtube/">YouTube</a>
+        </div>
+        <h3 class="cs-card__title"><a href="/post/how-to-connect-vidiq-to-claude/">How to Connect vidIQ to Claude (Free Plan, Step-by-Step Setup)</a></h3><p class="cs-card__desc">Connect vidIQ to Claude on the free plan in about two minutes. What vidIQ, Claude and connectors are, the setup, real channel analytics and video ideas in Claude, vidIQ Free vs Boost vs MAX in rupees, and free Claude vs Pro.</p>
+        <div class="cs-meta">
+            <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg><time datetime="2026-11-23">Nov 23, 2026</time></span>
+            <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+6 min read</span>
+        </div>
+    </div>
+</article>
+
+    </div>
+</aside>
+
+     
+    
+        
+    <div class="disqus-container">
+    <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "code-street" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+</div>
+
+<style>
+    .disqus-container {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+</style>
+
+<script>
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (typeof DISQUS == 'object') {
+            DISQUS.reset({
+                reload: true
+            });
+        }
+    })
+</script>
+
+    
+
+    
+
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Table of contents</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#-watch-the-video">🎥 Watch the Video</a></li>
+    <li><a href="#-there-are-two-qwen-4-models">🧠 There Are Two Qwen 4 Models</a></li>
+    <li><a href="#-what-35b-a3b-means">🏥 What &ldquo;35B A3B&rdquo; Means</a></li>
+    <li><a href="#-how-good-is-it">📊 How Good Is It?</a>
+      <ol>
+        <li><a href="#the-catch-it-thinks-a-lot">The catch: it thinks a lot</a></li>
+      </ol>
+    </li>
+    <li><a href="#-setup-in-lm-studio-step-by-step">🛠️ Setup in LM Studio, Step by Step</a>
+      <ol>
+        <li><a href="#my-pc">My PC</a></li>
+      </ol>
+    </li>
+    <li><a href="#-the-test-four-challenges-in-one-prompt">🧪 The Test: Four Challenges in One Prompt</a>
+      <ol>
+        <li><a href="#1-the-bat-and-ball-trick">1️⃣ The bat and ball trick</a></li>
+        <li><a href="#2-longest-substring-without-repeating-characters-on">2️⃣ Longest substring without repeating characters, O(n)</a></li>
+        <li><a href="#3-the-twelve-ball-puzzle">3️⃣ The twelve-ball puzzle</a></li>
+        <li><a href="#4-a-100-crore-startup-idea-for-india">4️⃣ A ₹100 crore startup idea for India</a></li>
+        <li><a href="#the-self-rating-810">The self-rating: 8/10</a></li>
+        <li><a href="#the-numbers">The numbers</a></li>
+      </ol>
+    </li>
+    <li><a href="#-honest-verdict">⚖️ Honest Verdict</a></li>
+    <li><a href="#-your-turn">💬 Your Turn</a></li>
+    <li><a href="#-sources">📚 Sources</a></li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+            
+                <section class="widget cs-youtube-widget">
+    <div class="widget-icon">
+        <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-youtube"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></svg>
+    </div>
+    <h2 class="widget-title section-title">Watch on YouTube</h2>
+
+    <div class="cs-youtube-widget-card">
+        <p>
+            Video walkthroughs of every tutorial, with <strong>4,900&#43;</strong> developers subscribed.
+        </p>
+        
+<a class="cs-btn cs-btn--youtube" href="https://www.youtube.com/@TheCodeStreet?sub_confirmation=1" target="_blank" rel="noopener">
+    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-youtube"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></svg>
+    <span>Subscribe on YouTube</span>
+</a>
+
+    </div>
+</section>
+
+            
+        
+    </aside>
+
+
+        </div>
+        <footer class="cs-footer">
+    <div class="cs-container cs-footer__grid">
+        <div class="cs-footer__brand">
+            <a class="cs-brand" href="/" aria-label="The Code Street home"><img src="/img/logo_hu_2cd295f811d27b71.png" width="96" height="96" alt="The Code Street logo" loading="lazy">
+                <span>The <em>Code</em> Street</span>
+            </a>
+            <p>Hands-on AI tutorials for developers: AI agents, local LLMs and AI coding tools, through blogs and videos.</p>
+            <ul class="cs-social">
+                <li>
+                    <a href="https://facebook.com/thecodestreet" target="_blank" rel="noopener me" aria-label="Facebook" title="Facebook"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-facebook"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg></a>
+                </li>
+                <li>
+                    <a href="https://github.com/rajivcodelab" target="_blank" rel="noopener me" aria-label="GitHub" title="GitHub"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+</a>
+                </li>
+                <li>
+                    <a href="https://linkedin.com/in/rjvranjan80" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linkedin"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 11v5" /><path d="M8 8v.01" /><path d="M12 16v-5" /><path d="M16 16v-3a2 2 0 1 0 -4 0" /><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" /></svg></a>
+                </li>
+                <li>
+                    <a href="/index.xml" target="_blank" rel="noopener me" aria-label="RSS" title="RSS"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+</a>
+                </li>
+                <li>
+                    <a href="https://youtube.com/@TheCodeStreet" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-youtube"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></svg></a>
+                </li>
+            </ul>
+        </div>
+
+        <nav class="cs-footer__col" aria-label="Topics">
+            <p class="cs-footer__title">Topics</p>
+            <ul>
+                <li><a href="/categories/local-llms/">Local LLMs</a></li>
+                <li><a href="/categories/ai-coding/">AI Coding</a></li>
+                <li><a href="/categories/semantic-kernel/">Semantic Kernel</a></li>
+                <li><a href="/categories/ai-agents/">AI Agents</a></li>
+                <li><a href="/categories/ai-tools/">AI Tools</a></li>
+                <li><a href="/categories/genai/">GenAI</a></li>
+                <li><a href="/categories/">All topics</a></li>
+            </ul>
+        </nav>
+
+        <nav class="cs-footer__col" aria-label="Learn">
+            <p class="cs-footer__title">Learn</p>
+            <ul>
+                <li><a href="/post/">All tutorials</a></li>
+                <li><a href="/videos/">Videos</a></li>
+                <li><a href="/projects/">Source code &amp; projects</a></li>
+                <li><a href="https://www.youtube.com/@TheCodeStreet?sub_confirmation=1" target="_blank" rel="noopener">YouTube channel</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+
+        <nav class="cs-footer__col" aria-label="About">
+            <p class="cs-footer__title">The Code Street</p>
+            <ul>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/terms-conditions/">Terms</a></li>
+                <li><a href="/privacy-policy/">Privacy</a></li>
+                <li><a href="/disclaimer/">Disclaimer</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="cs-container cs-footer__bottom">
+        <span>&copy; 2024 &ndash; 2026 The Code Street</span>
+        <span>Made for developers learning AI.</span>
+    </div>
+</footer>
+
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.64e2e29c7b1bd8b3ca8af9b66224401a6b239f453fa4363850ad78c31899208a.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+<script>
+    
+    document.addEventListener('click', function (e) {
+        var facade = e.target.closest('.cs-video-facade');
+        if (!facade) return;
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + facade.dataset.videoId + '?autoplay=1&rel=0';
+        iframe.title = facade.getAttribute('aria-label');
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        iframe.className = 'cs-video-iframe';
+        facade.replaceWith(iframe);
+    });
+
+    
+    (function () {
+        var header = document.getElementById('cs-header');
+        if (!header) return;
+
+        var toggle = header.querySelector('.cs-nav-toggle');
+        function setMenu(open) {
+            header.classList.toggle('is-open', open);
+            if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        if (toggle) {
+            toggle.addEventListener('click', function () { setMenu(!header.classList.contains('is-open')); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+            document.addEventListener('click', function (e) { if (!header.contains(e.target)) setMenu(false); });
+            header.querySelector('.cs-nav').addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+        }
+
+        var bar = header.querySelector('.cs-progress span');
+        var article = document.querySelector('.article-content');
+        var ticking = false;
+        function update() {
+            ticking = false;
+            header.classList.toggle('is-scrolled', window.scrollY > 4);
+            if (bar && article) {
+                var top = article.getBoundingClientRect().top + window.scrollY;
+                var total = article.offsetHeight - window.innerHeight * 0.5;
+                var done = total > 0 ? (window.scrollY - top + header.offsetHeight) / total : 0;
+                bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, done)) + ')';
+            }
+        }
+        function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        update();
+    })();
+</script>
+
+    </body>
+</html>
