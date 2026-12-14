@@ -27,6 +27,7 @@ Key facts:
 
 ## AI Coding
 
+- [How to Use Ollama with OpenCode Desktop on Windows (Qwen 4, No Internet, ₹0)](https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/): I built a full expense tracker with OpenCode Desktop and Qwen 4 running locally through Ollama, with my Wi-Fi off. Setup, the 4K to 64K context fix, real timings against cloud models, and the fixes for every problem I hit.
 - [How to Use OpenCode Desktop on Windows: Build an App Without the Terminal (FREE)](https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/): Install the OpenCode desktop app on Windows, pick a free model with no account, plan and build an app without typing a single command, then review and test it. Plus the real problems I hit and how to fix them.
 - [How to Use OpenCode on Windows for FREE (Install + First Project)](https://thecodestreet.dev/post/how-to-use-opencode-on-windows/): Install OpenCode V2 on Windows 11 the right way (@opencode/cli, not the old opencode-ai package), connect a free AI model, and build an expense tracker from one prompt. Plan vs Build, shortcuts and quick fixes.
 - [Claude Skills vs Projects: Which One Do You Actually Need?](https://thecodestreet.dev/post/claude-skills-vs-projects/): What Claude Skills are, how to use skills in Claude, and when to use a Skill instead of a Project. Includes what goes inside a SKILL.md file and a simple test to decide every time.
@@ -57,6 +58,7 @@ Key facts:
 
 ## AI Tools
 
+- [How to Use Ollama with OpenCode Desktop on Windows (Qwen 4, No Internet, ₹0)](https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/): I built a full expense tracker with OpenCode Desktop and Qwen 4 running locally through Ollama, with my Wi-Fi off. Setup, the 4K to 64K context fix, real timings against cloud models, and the fixes for every problem I hit.
 - [I Tested Qwen 4 35B Locally: Is It Worth The Wait?](https://thecodestreet.dev/post/qwen-4-35b-local-test/): I ran Alibaba's new open Qwen 4 35B A3B on my own PC with LM Studio and gave it four tough challenges. It rated itself 8/10, but took almost six minutes. Full setup, benchmarks and honest verdict.
 - [How to Use OpenCode Desktop on Windows: Build an App Without the Terminal (FREE)](https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/): Install the OpenCode desktop app on Windows, pick a free model with no account, plan and build an app without typing a single command, then review and test it. Plus the real problems I hit and how to fix them.
 - [How to Use OpenCode on Windows for FREE (Install + First Project)](https://thecodestreet.dev/post/how-to-use-opencode-on-windows/): Install OpenCode V2 on Windows 11 the right way (@opencode/cli, not the old opencode-ai package), connect a free AI model, and build an expense tracker from one prompt. Plan vs Build, shortcuts and quick fixes.
@@ -65,6 +67,10 @@ Key facts:
 ## GenAI
 
 - [Qwen 3 Coder Explained: The Agentic Coding Trick to Code 10X Faster](https://thecodestreet.dev/post/qwen-3-coder-explained-the-agentic-coding-trick-to-code-10x-faster/): Qwen 3 Coder explained in detail — learn how developers can leverage agentic coding to refactor code, run tests, and boost productivity 10X faster with AI-powered workflows.
+
+## Local AI
+
+- [How to Use Ollama with OpenCode Desktop on Windows (Qwen 4, No Internet, ₹0)](https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/): I built a full expense tracker with OpenCode Desktop and Qwen 4 running locally through Ollama, with my Wi-Fi off. Setup, the 4K to 64K context fix, real timings against cloud models, and the fixes for every problem I hit.
 
 ## Microsoft Agent Framework
 

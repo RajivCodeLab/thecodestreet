@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <link rel="stylesheet" href="/css/custom.css"><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="I built a full expense tracker with OpenCode Desktop and Qwen 4 running locally through Ollama, with my Wi-Fi off. Setup, the 4K to 64K context fix, real timings against cloud models, and the fixes for every problem I hit.">
+<meta name="keywords" content="ollama opencode, opencode ollama, opencode desktop ollama, opencode ollama setup, qwen 4 ollama, ollama context length, offline ai coding, free ai coding agent"><title>OpenCode &#43; Ollama &#43; Qwen 4 on Windows: Build an App Offline, Free (2026)</title>
+
+<link rel='canonical' href='https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/'>
+
+<link rel="stylesheet" href="/scss/style.min.86afb6925d63f7c383f64abfa5b01183a2ad21c91d72cb626559e001e899e65c.css"><meta property='og:title' content="OpenCode + Ollama + Qwen 4 on Windows: Build an App Offline, Free (2026)">
+<meta property='og:description' content="I built a full expense tracker with OpenCode Desktop and Qwen 4 running locally through Ollama, with my Wi-Fi off. Setup, the 4K to 64K context fix, real timings against cloud models, and the fixes for every problem I hit.">
+<meta property='og:url' content='https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/'>
+<meta property='og:site_name' content='The Code Street'>
+<meta property='og:type' content='article'>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta property='article:section' content='Post' /><meta property='article:tag' content='OpenCode' /><meta property='article:tag' content='Ollama' /><meta property='article:tag' content='Qwen 4' /><meta property='article:tag' content='Local LLM' /><meta property='article:tag' content='AI Coding Agent' /><meta property='article:tag' content='Windows 11' /><meta property='article:published_time' content='2026-12-13T19:30:00&#43;05:30'/><meta property='article:modified_time' content='2026-12-14T06:52:17&#43;00:00'/><meta property='og:image' content='https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/cover.png' />
+<meta name="twitter:title" content="OpenCode + Ollama + Qwen 4 on Windows: Build an App Offline, Free (2026)">
+<meta name="twitter:description" content="I built a full expense tracker with OpenCode Desktop and Qwen 4 running locally through Ollama, with my Wi-Fi off. Setup, the 4K to 64K context fix, real timings against cloud models, and the fixes for every problem I hit."><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/cover.png' />
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-7EVB34BL08"></script>
+      <script>
+        var doNotTrack = false;
+        if ( false ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-7EVB34BL08');
+        }
+      </script><link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@id":"https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/#article","@type":"BlogPosting","about":[{"@type":"Thing","name":"OpenCode"},{"@type":"Thing","name":"Ollama"},{"@type":"Thing","name":"Qwen 4"},{"@type":"Thing","name":"Local LLM"},{"@type":"Thing","name":"AI Coding Agent"},{"@type":"Thing","name":"Windows 11"}],"articleSection":"AI Tools","author":{"@id":"https://thecodestreet.dev/about/#person","@type":"Person","name":"Rajiv Lochan Sharma","url":"https://thecodestreet.dev/about/"},"dateModified":"2026-12-14T06:52:17Z","datePublished":"2026-12-13T19:30:00+05:30","description":"I built a full expense tracker with OpenCode Desktop and Qwen 4 running locally through Ollama, with my Wi-Fi off. Setup, the 4K to 64K context fix, real timings against cloud models, and the fixes for every problem I hit.","headline":"How to Use Ollama with OpenCode Desktop on Windows (Qwen 4, No Internet, ₹0)","image":"https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/cover.png","inLanguage":"en","isPartOf":{"@id":"https://thecodestreet.dev/#website"},"keywords":"ollama opencode, opencode ollama, opencode desktop ollama, opencode ollama setup, qwen 4 ollama, ollama context length, offline ai coding, free ai coding agent","mainEntityOfPage":"https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/","publisher":{"@id":"https://thecodestreet.dev/#organization"},"wordCount":1058},{"@id":"https://thecodestreet.dev/#organization","@type":"Organization","founder":{"@id":"https://thecodestreet.dev/about/#person"},"logo":"https://thecodestreet.dev/img/logo_hu_3a37d9dbae6062.webp","name":"The Code Street","sameAs":["https://www.youtube.com/@TheCodeStreet","https://github.com/rajivcodelab","https://www.linkedin.com/in/rjvranjan80","https://facebook.com/thecodestreet"],"url":"https://thecodestreet.dev/"},{"@id":"https://thecodestreet.dev/about/#person","@type":"Person","alternateName":"Rajiv Sharma","image":"https://thecodestreet.dev/img/logo_hu_3a37d9dbae6062.webp","jobTitle":"Software Engineer","knowsAbout":["AI agents","Large language models","Local LLMs","Ollama","Semantic Kernel","Microsoft Agent Framework","AI coding tools","C#",".NET","Azure","React"],"name":"Rajiv Lochan Sharma","sameAs":["https://www.youtube.com/@TheCodeStreet","https://github.com/rajivcodelab","https://www.linkedin.com/in/rjvranjan80","https://facebook.com/thecodestreet"],"url":"https://thecodestreet.dev/about/","worksFor":{"@id":"https://thecodestreet.dev/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://thecodestreet.dev/","name":"Home","position":1},{"@type":"ListItem","item":"https://thecodestreet.dev/post/","name":"Tutorials","position":2},{"@type":"ListItem","item":"https://thecodestreet.dev/categories/ai-tools/","name":"AI Tools","position":3},{"@type":"ListItem","item":"https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/","name":"How to Use Ollama with OpenCode Desktop on Windows (Qwen 4, No Internet, ₹0)","position":4}]},{"@type":"VideoObject","author":{"@id":"https://thecodestreet.dev/about/#person"},"contentUrl":"https://www.youtube.com/watch?v=Xgz7RR7O9PQ","description":"I built a full expense tracker with OpenCode Desktop and Qwen 4 running locally through Ollama, with my Wi-Fi off. Setup, the 4K to 64K context fix, real timings against cloud models, and the fixes for every problem I hit.","embedUrl":"https://www.youtube.com/embed/Xgz7RR7O9PQ","name":"How to Use Ollama with OpenCode Desktop on Windows (Qwen 4, No Internet, ₹0)","thumbnailUrl":"https://i.ytimg.com/vi/Xgz7RR7O9PQ/hqdefault.jpg","uploadDate":"2026-12-13"}]}
+</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            localStorage.setItem(colorSchemeKey, "dark");
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+
+        <a class="cs-skip" href="#content">Skip to content</a>
+        <header class="cs-header" id="cs-header">
+    <div class="cs-header__inner">
+        <a class="cs-brand" href="/" aria-label="The Code Street home"><img src="/img/logo_hu_2cd295f811d27b71.png" width="96" height="96" alt="The Code Street logo">
+            <span>The <em>Code</em> Street</span>
+        </a>
+
+        <nav class="cs-nav" id="cs-nav" aria-label="Main">
+            <ul>
+                <li>
+                    <a class="cs-nav__link is-active" href="/post/" aria-current="page">Tutorials</a>
+                </li>
+                <li>
+                    <a class="cs-nav__link" href="/categories/">Topics</a>
+                </li>
+                <li>
+                    <a class="cs-nav__link" href="/videos/">Videos</a>
+                </li>
+                <li>
+                    <a class="cs-nav__link" href="/projects/">Projects</a>
+                </li>
+                <li>
+                    <a class="cs-nav__link" href="https://shop.thecodestreet.dev/" target="_blank" rel="noopener">Shop<svg class="cs-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+                </li>
+                <li>
+                    <a class="cs-nav__link" href="/about/">About</a>
+                </li>
+            </ul>
+            <a class="cs-btn cs-btn--youtube cs-nav__cta" href="https://www.youtube.com/@TheCodeStreet?sub_confirmation=1" target="_blank" rel="noopener">
+                <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-youtube"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></svg><span>Subscribe</span>
+            </a>
+        </nav>
+
+        <div class="cs-header__actions">
+            <a class="cs-iconbtn" href="/search/" aria-label="Search tutorials"><svg class="cs-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
+            <button class="cs-iconbtn cs-nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="cs-nav">
+                <span class="cs-nav-toggle__open"><svg class="cs-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span>
+                <span class="cs-nav-toggle__close"><svg class="cs-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+            </button>
+        </div>
+    </div>
+    <div class="cs-progress" aria-hidden="true"><span></span></div>
+</header>
+
+        <div class="cs-shell ">
+            <main id="content" class="main cs-main">
+    <article class="has-image main-article">
+    <header class="article-header">
+        <div class="article-image">
+            <a href="/post/how-to-use-ollama-with-opencode-desktop/">
+                <img src="/post/how-to-use-ollama-with-opencode-desktop/cover_hu_a6bb67052a77dbaf.png"
+                        srcset="/post/how-to-use-ollama-with-opencode-desktop/cover_hu_a6bb67052a77dbaf.png 800w, /post/how-to-use-ollama-with-opencode-desktop/cover_hu_bfa9e5a17a0d20df.png 1600w"
+                        width="800" 
+                        height="450" 
+                        loading="lazy"
+                        alt="Featured image of post How to Use Ollama with OpenCode Desktop on Windows (Qwen 4, No Internet, ₹0)" />
+                
+            </a>
+        </div>
+    
+
+    
+<div class="article-details">
+    
+    <header class="article-category">
+        
+            <a href="/categories/ai-tools/" >
+                AI Tools
+            </a>
+        
+            <a href="/categories/ai-coding/" >
+                AI Coding
+            </a>
+        
+            <a href="/categories/local-ai/" >
+                Local AI
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h1 class="article-title">
+            <a href="/post/how-to-use-ollama-with-opencode-desktop/">How to Use Ollama with OpenCode Desktop on Windows (Qwen 4, No Internet, ₹0)</a>
+        </h1>
+
+        
+        <p class="article-subtitle">
+            I built a full expense tracker with OpenCode Desktop and Qwen 4 running locally through Ollama, with my Wi-Fi off. Setup, the 4K to 64K context fix, real timings against cloud models, and the fixes for every problem I hit.
+        </p>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time">
+        <div class="article-author">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+            <span>By <a href="/about/" rel="author">Rajiv Lochan Sharma</a></span>
+        </div>
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime="2026-12-13T19:30:00&#43;05:30">Dec 13, 2026</time>
+            </div>
+        
+
+        
+
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <time class="article-time--reading">
+                    5 minute read
+                </time>
+            </div>
+        
+    </footer>
+    
+
+    
+</div>
+
+</header>
+
+    <section class="article-content">
+    
+    
+    <p>I built a full expense tracker with OpenCode and Qwen 4 with my internet switched off. No API key, no paid subscription, no cloud AI. Qwen 4 ran locally on my RTX 4070 through Ollama, and OpenCode planned the app, wrote all three files and even tested the app itself.</p>
+<p>This is part 3 of my OpenCode series. Part 1 set up <a class="link" href="https://thecodestreet.dev/post/how-to-use-opencode-on-windows/"  target="_blank" rel="noopener"
+    >OpenCode in the terminal</a>, and part 2 covered the <a class="link" href="https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/"  target="_blank" rel="noopener"
+    >OpenCode desktop app</a>.</p>
+<h2 id="-watch-the-video">🎥 Watch the Video
+</h2><div class="video-wrapper">
+    <iframe loading="lazy" 
+            src="https://www.youtube.com/embed/Xgz7RR7O9PQ" 
+            allowfullscreen 
+            title="YouTube Video"
+    >
+    </iframe>
+</div>
+
+<p>👉 <strong><a class="link" href="https://youtu.be/Xgz7RR7O9PQ"  target="_blank" rel="noopener"
+    >Watch on YouTube: How to Use Ollama with OpenCode Desktop on Windows</a></strong></p>
+<hr>
+<h2 id="-remember-econnrefused">🔌 Remember ECONNREFUSED?
+</h2><p>In part 2, the desktop app showed <code>ECONNREFUSED</code>. OpenCode was trying to reach Ollama, and Ollama wasn&rsquo;t running. This post fixes that properly: set up a local model, fix the one setting that trips up most people, and build the same app with no internet.</p>
+<h2 id="-why-run-opencode-locally">🤔 Why Run OpenCode Locally?
+</h2><p><img src="/post/how-to-use-ollama-with-opencode-desktop/why_local.webp"
+	width="1280"
+	height="720"
+	srcset="/post/how-to-use-ollama-with-opencode-desktop/why_local_hu_37537451367ef2d.webp 480w, /post/how-to-use-ollama-with-opencode-desktop/why_local_hu_2207707b6940428a.webp 1024w"
+	loading="lazy"
+	
+		alt="Why run OpenCode locally: private, no API key, works offline, no quota, with the trade-off"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="177"
+		data-flex-basis="426px"
+	
+></p>
+<p>In parts 1 and 2 I used free cloud models. They work well, but free access can come with usage limits and may not stay free. A local model is different:</p>
+<ul>
+<li><strong>Private:</strong> your prompts and code stay on your own machine.</li>
+<li><strong>No API key:</strong> no cloud account needed.</li>
+<li><strong>Offline:</strong> once everything is downloaded, it works without internet.</li>
+<li><strong>No quota:</strong> you can&rsquo;t run out of a cloud usage limit.</li>
+</ul>
+<p><strong>The trade-off:</strong> local models are slower, and how well they run depends on your hardware.</p>
+<h2 id="1-step-1-install-ollama-and-pull-qwen-4">1️⃣ Step 1: Install Ollama and Pull Qwen 4
+</h2><p>If you followed my Hermes Agent series, you probably have Ollama already. If not, download the Windows installer from <a class="link" href="https://ollama.com/download"  target="_blank" rel="noopener"
+    >ollama.com/download</a>. Then check it works and pull the model:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">ollama</span> <span class="p">-</span><span class="n">-version</span>
+</span></span><span class="line"><span class="cl"><span class="n">ollama</span> <span class="n">pull</span> <span class="n">qwen4</span>
+</span></span><span class="line"><span class="cl"><span class="n">ollama</span> <span class="n">list</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>OpenCode isn&rsquo;t just a chatbot. It reads files, creates files and runs commands through tools, so the model you pick <strong>must support tool calling</strong>. I used <a class="link" href="https://ollama.com/library/qwen4"  target="_blank" rel="noopener"
+    >Qwen 4</a>. I tested it on its own in <a class="link" href="https://thecodestreet.dev/post/qwen-4-35b-local-test/"  target="_blank" rel="noopener"
+    >I Tested Qwen 4 35B Locally</a>.</p>
+<p>My hardware: <strong>NVIDIA RTX 4070 (12 GB VRAM), 32 GB RAM, Windows 11.</strong></p>
+<p>💡 <strong>Got an 8 GB graphics card?</strong> Don&rsquo;t grab the 36 GB model. Start with a smaller quantized model that fits your memory.</p>
+<h2 id="2-step-2-fix-the-context-length-4k--64k">2️⃣ Step 2: Fix the Context Length (4K → 64K)
+</h2><p><img src="/post/how-to-use-ollama-with-opencode-desktop/context_working_memory.webp"
+	width="1280"
+	height="720"
+	srcset="/post/how-to-use-ollama-with-opencode-desktop/context_working_memory_hu_e2f6504776bd1b23.webp 480w, /post/how-to-use-ollama-with-opencode-desktop/context_working_memory_hu_8d5a8a40c2cdb879.webp 1024w"
+	loading="lazy"
+	
+		alt="Context is the model’s working memory: your instructions, the code it reads, the files it creates and the conversation"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="177"
+		data-flex-basis="426px"
+	
+></p>
+<p>This is the setting that trips up most people. Context length is the model&rsquo;s working memory: your instructions, the code it reads, the files it creates and the conversation so far. If it&rsquo;s too small, the model forgets things or stops halfway.</p>
+<p>Check your current setting:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">ollama</span> <span class="nb">ps
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p><img src="/post/how-to-use-ollama-with-opencode-desktop/context_4096_to_64k.webp"
+	width="1280"
+	height="720"
+	srcset="/post/how-to-use-ollama-with-opencode-desktop/context_4096_to_64k_hu_7d82f1db622adba8.webp 480w, /post/how-to-use-ollama-with-opencode-desktop/context_4096_to_64k_hu_28fd91944ad85a50.webp 1024w"
+	loading="lazy"
+	
+		alt="ollama ps showed 4096 on my setup; Ollama Settings set it to 64K"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="177"
+		data-flex-basis="426px"
+	
+></p>
+<p>On my initial setup, the CONTEXT column showed <strong>4096</strong>. OpenCode needs <strong>64k or more</strong> (<a class="link" href="https://docs.ollama.com/integrations/opencode"  target="_blank" rel="noopener"
+    >Ollama: OpenCode</a>). On GPUs with under 24 GB of VRAM, Ollama&rsquo;s default is 4k (<a class="link" href="https://docs.ollama.com/context-length"  target="_blank" rel="noopener"
+    >Ollama: context length</a>).</p>
+<p>The fix:</p>
+<ol>
+<li>Open the Ollama app → <strong>Settings</strong> → <strong>Context length</strong> → <strong>64K</strong>.</li>
+<li>Restart Ollama.</li>
+<li>Run the model again, then check <code>ollama ps</code>. CONTEXT should now show 64K.</li>
+</ol>
+<p><strong>Also check the PROCESSOR column.</strong> 100% GPU is fastest. Mine showed <strong>79% CPU / 21% GPU</strong>, because Qwen 4 is bigger than my 12 GB of VRAM. It works, but it&rsquo;s slower. If yours is mostly CPU, try a smaller model or a lower context length.</p>
+<p>New to context? I explained it in more depth in <a class="link" href="https://thecodestreet.dev/post/what-is-context-size-in-ollama/"  target="_blank" rel="noopener"
+    >What Is Context Size in Ollama?</a></p>
+<h2 id="3-step-3-connect-opencode-desktop">3️⃣ Step 3: Connect OpenCode Desktop
+</h2><p>Make sure Ollama is running first. That&rsquo;s the fix for <code>ECONNREFUSED</code>. Then open OpenCode Desktop and click the <strong>model picker under the chat box</strong>. Your Ollama models show up in the list with no API key and no cloud account: OpenCode finds a local Ollama by itself (<a class="link" href="https://opencode.ai/docs/providers"  target="_blank" rel="noopener"
+    >OpenCode providers</a>). Pick your model.</p>
+<p>You can also start OpenCode with your Ollama model from the terminal:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">ollama</span> <span class="n">launch</span> <span class="n">opencode</span> <span class="p">-</span><span class="n">-model</span> <span class="n">qwen4</span><span class="err">:</span><span class="n">latest</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="-the-offline-build">🚀 The Offline Build
+</h2><p>I turned my Wi-Fi <strong>off</strong>, created a new folder called <code>expense-tracker-local</code>, initialised a Git repository (so the review view works) and started in <strong>Plan</strong> mode with this prompt:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Build a simple expense tracker web application using HTML, CSS and JavaScript.
+</span></span><span class="line"><span class="cl">I should be able to:
+</span></span><span class="line"><span class="cl">- Add expenses with an amount in Indian rupees, category and date.
+</span></span><span class="line"><span class="cl">- View my total monthly expenses.
+</span></span><span class="line"><span class="cl">- Filter and organize expenses by category.
+</span></span><span class="line"><span class="cl">- Save all expenses using browser localStorage.
+</span></span><span class="line"><span class="cl">Keep the application simple and organize the code into three separate files: HTML, CSS and JavaScript.
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Qwen 4 planned the app, then in <strong>Build</strong> mode it wrote all three files and tested the app itself, all with no internet.</p>
+<h3 id="-testing-it-in-chrome">🌐 Testing it in Chrome
+</h3><p>To check that saving works, I opened <code>index.html</code> in Chrome instead of OpenCode&rsquo;s built-in preview. In part 2 I found that the built-in preview uses isolated storage, so data can disappear on refresh. In Chrome, I added an expense, the monthly total updated, and the data was still there after a refresh.</p>
+<h2 id="-cloud-vs-local-my-numbers">⚖️ Cloud vs Local: My Numbers
+</h2><p>Same app, same idea, three runs:</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>Run</th>
+          <th>Plan time</th>
+          <th>Build time</th>
+          <th>Internet</th>
+          <th>Cost</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Part 1: free cloud model (terminal)</td>
+          <td>17.7 s</td>
+          <td>3m 16s</td>
+          <td>Yes</td>
+          <td>Free</td>
+      </tr>
+      <tr>
+          <td>Part 2: free cloud model (desktop)</td>
+          <td>1m 12s</td>
+          <td>about 3 min</td>
+          <td>Yes</td>
+          <td>Free</td>
+      </tr>
+      <tr>
+          <td>Part 3: Qwen 4 on Ollama (local)</td>
+          <td>2m 21s</td>
+          <td>26m 1s*</td>
+          <td><strong>No</strong></td>
+          <td><strong>$0.00</strong></td>
+      </tr>
+  </tbody>
+</table></div>
+<p>*Includes the agent testing its own app. On my card, Qwen 4 ran mostly on the CPU (79% CPU / 21% GPU), which explains much of the gap.</p>
+<p><img src="/post/how-to-use-ollama-with-opencode-desktop/cloud_vs_local.webp"
+	width="1280"
+	height="720"
+	srcset="/post/how-to-use-ollama-with-opencode-desktop/cloud_vs_local_hu_4fde720f77248d88.webp 480w, /post/how-to-use-ollama-with-opencode-desktop/cloud_vs_local_hu_7451072ab6e25a46.webp 1024w"
+	loading="lazy"
+	
+		alt="Cloud or local: cloud gives bigger models with no hardware worries; local gives privacy, offline use and no limits"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="177"
+		data-flex-basis="426px"
+	
+></p>
+<p><strong>My takeaway:</strong> cloud models are better when you want larger, more capable models without worrying about hardware. Local models give you privacy, offline use and no usage limits. If you have a decent GPU and enjoy experimenting, running OpenCode locally is worth trying.</p>
+<h2 id="-quick-fixes">🛠️ Quick Fixes
+</h2><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>Problem</th>
+          <th>Fix</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>ECONNREFUSED</code></td>
+          <td>OpenCode can&rsquo;t reach Ollama. Make sure Ollama is running.</td>
+      </tr>
+      <tr>
+          <td>The model forgets things or stops halfway</td>
+          <td>Raise the context length to 64K.</td>
+      </tr>
+      <tr>
+          <td>Very slow</td>
+          <td>Check PROCESSOR in <code>ollama ps</code>. 100% GPU is best; a large CPU share means the model is bigger than your VRAM.</td>
+      </tr>
+      <tr>
+          <td>The model doesn&rsquo;t use tools</td>
+          <td>Pick a model that supports tool calling.</td>
+      </tr>
+      <tr>
+          <td>&ldquo;model not found&rdquo; after switching Plan → Build</td>
+          <td>Re-pick your model in the model selector.</td>
+      </tr>
+  </tbody>
+</table></div>
+<h2 id="-your-turn">💬 Your Turn
+</h2><p>Which local AI model are you running, and how much VRAM does your GPU have? Tell me in the comments on the video, and subscribe to <a class="link" href="https://www.youtube.com/@thecodestreet"  target="_blank" rel="noopener"
+    >The Code Street</a> for the rest of the OpenCode series.</p>
+<h2 id="-sources">📚 Sources
+</h2><ul>
+<li><a class="link" href="https://ollama.com/download"  target="_blank" rel="noopener"
+    >Ollama download</a></li>
+<li><a class="link" href="https://ollama.com/library/qwen4"  target="_blank" rel="noopener"
+    >Qwen 4 in the Ollama library</a></li>
+<li><a class="link" href="https://docs.ollama.com/context-length"  target="_blank" rel="noopener"
+    >Ollama: context length</a></li>
+<li><a class="link" href="https://docs.ollama.com/integrations/opencode"  target="_blank" rel="noopener"
+    >Ollama: OpenCode integration</a></li>
+<li><a class="link" href="https://docs.ollama.com/faq"  target="_blank" rel="noopener"
+    >Ollama FAQ (PROCESSOR column)</a></li>
+<li><a class="link" href="https://opencode.ai/docs/providers"  target="_blank" rel="noopener"
+    >OpenCode providers</a></li>
+</ul>
+
+</section>
+
+
+    
+        <aside class="cs-post-cta">
+    
+    <div class="cs-post-cta-text">
+        <h2>Enjoyed this tutorial?</h2>
+        <p>
+            I publish step-by-step AI videos on YouTube: AI agents, local LLMs and AI coding tools.
+            Subscribe so you don't miss the next one, and join 4,900&#43; other developers.
+        </p>
+        <div class="cs-hero-actions">
+            
+<a class="cs-btn cs-btn--youtube" href="https://www.youtube.com/@TheCodeStreet?sub_confirmation=1" target="_blank" rel="noopener">
+    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-youtube"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></svg>
+    <span>Subscribe on YouTube</span>
+</a>
+
+            <a class="cs-btn cs-btn--ghost" href="/videos/">More videos</a>
+        </div>
+    </div>
+</aside>
+
+    
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/opencode/">OpenCode</a>
+        
+            <a href="/tags/ollama/">Ollama</a>
+        
+            <a href="/tags/qwen-4/">Qwen 4</a>
+        
+            <a href="/tags/local-llm/">Local LLM</a>
+        
+            <a href="/tags/ai-coding-agent/">AI Coding Agent</a>
+        
+            <a href="/tags/windows-11/">Windows 11</a>
+        
+    </section>
+
+
+    <section class="article-lastmod">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+        <span>
+            Last updated on Dec 14, 2026 06:52 IST
+        </span>
+    </section></footer>
+
+
+    
+</article>
+
+    
+
+    
+<aside class="cs-related" aria-labelledby="cs-related-title">
+    <h2 id="cs-related-title">Keep learning</h2>
+    <div class="cs-grid cs-grid--related">
+        <article class="cs-card cs-card--default">
+    <a class="cs-card__media" href="/post/how-to-use-opencode-desktop-on-windows/" tabindex="-1" aria-hidden="true"><img src="/post/how-to-use-opencode-desktop-on-windows/cover_hu_65d3395d8d362d8e.png"
+                srcset="/post/how-to-use-opencode-desktop-on-windows/cover_hu_65d3395d8d362d8e.png 640w, /post/how-to-use-opencode-desktop-on-windows/cover.png 1280w"
+                sizes="(min-width: 1000px) 380px, (min-width: 640px) 50vw, 100vw" width="640" height="360"
+                loading="lazy" alt="How to Use OpenCode Desktop on Windows: Build an App Without the Terminal (FREE)">
+    </a>
+    <div class="cs-card__body">
+        <div class="cs-tags"><a class="cs-tag" href="/categories/ai-tools/">AI Tools</a><a class="cs-tag" href="/categories/ai-coding/">AI Coding</a>
+        </div>
+        <h3 class="cs-card__title"><a href="/post/how-to-use-opencode-desktop-on-windows/">How to Use OpenCode Desktop on Windows: Build an App Without the Terminal (FREE)</a></h3><p class="cs-card__desc">Install the OpenCode desktop app on Windows, pick a free model with no account, plan and build an app without typing a single command, then review and test it. Plus the real problems I hit and how to fix them.</p>
+        <div class="cs-meta">
+            <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg><time datetime="2026-12-02">Dec 02, 2026</time></span>
+            <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+5 min read</span>
+        </div>
+    </div>
+</article>
+
+        <article class="cs-card cs-card--default">
+    <a class="cs-card__media" href="/post/how-to-use-opencode-on-windows/" tabindex="-1" aria-hidden="true"><img src="/post/how-to-use-opencode-on-windows/cover_hu_c32a9ce11b222000.png"
+                srcset="/post/how-to-use-opencode-on-windows/cover_hu_c32a9ce11b222000.png 640w, /post/how-to-use-opencode-on-windows/cover.png 1280w"
+                sizes="(min-width: 1000px) 380px, (min-width: 640px) 50vw, 100vw" width="640" height="360"
+                loading="lazy" alt="How to Use OpenCode on Windows for FREE (Install &#43; First Project)">
+    </a>
+    <div class="cs-card__body">
+        <div class="cs-tags"><a class="cs-tag" href="/categories/ai-tools/">AI Tools</a><a class="cs-tag" href="/categories/ai-coding/">AI Coding</a>
+        </div>
+        <h3 class="cs-card__title"><a href="/post/how-to-use-opencode-on-windows/">How to Use OpenCode on Windows for FREE (Install &#43; First Project)</a></h3><p class="cs-card__desc">Install OpenCode V2 on Windows 11 the right way (@opencode/cli, not the old opencode-ai package), connect a free AI model, and build an expense tracker from one prompt. Plan vs Build, shortcuts and quick fixes.</p>
+        <div class="cs-meta">
+            <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg><time datetime="2026-11-28">Nov 28, 2026</time></span>
+            <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+6 min read</span>
+        </div>
+    </div>
+</article>
+
+        <article class="cs-card cs-card--default">
+    <a class="cs-card__media" href="/post/qwen-4-35b-local-test/" tabindex="-1" aria-hidden="true"><img src="/post/qwen-4-35b-local-test/cover_hu_af8cc0701d5e9f5f.png"
+                srcset="/post/qwen-4-35b-local-test/cover_hu_af8cc0701d5e9f5f.png 640w, /post/qwen-4-35b-local-test/cover.png 1280w"
+                sizes="(min-width: 1000px) 380px, (min-width: 640px) 50vw, 100vw" width="640" height="360"
+                loading="lazy" alt="I Tested Qwen 4 35B Locally: Is It Worth The Wait?">
+    </a>
+    <div class="cs-card__body">
+        <div class="cs-tags"><a class="cs-tag" href="/categories/local-llms/">Local LLMs</a><a class="cs-tag" href="/categories/ai-tools/">AI Tools</a>
+        </div>
+        <h3 class="cs-card__title"><a href="/post/qwen-4-35b-local-test/">I Tested Qwen 4 35B Locally: Is It Worth The Wait?</a></h3><p class="cs-card__desc">I ran Alibaba&#39;s new open Qwen 4 35B A3B on my own PC with LM Studio and gave it four tough challenges. It rated itself 8/10, but took almost six minutes. Full setup, benchmarks and honest verdict.</p>
+        <div class="cs-meta">
+            <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg><time datetime="2026-12-09">Dec 09, 2026</time></span>
+            <span><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+6 min read</span>
+        </div>
+    </div>
+</article>
+
+    </div>
+</aside>
+
+     
+    
+        
+    <div class="disqus-container">
+    <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "code-street" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+</div>
+
+<style>
+    .disqus-container {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+</style>
+
+<script>
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (typeof DISQUS == 'object') {
+            DISQUS.reset({
+                reload: true
+            });
+        }
+    })
+</script>
+
+    
+
+    
+
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Table of contents</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#-watch-the-video">🎥 Watch the Video</a></li>
+    <li><a href="#-remember-econnrefused">🔌 Remember ECONNREFUSED?</a></li>
+    <li><a href="#-why-run-opencode-locally">🤔 Why Run OpenCode Locally?</a></li>
+    <li><a href="#1-step-1-install-ollama-and-pull-qwen-4">1️⃣ Step 1: Install Ollama and Pull Qwen 4</a></li>
+    <li><a href="#2-step-2-fix-the-context-length-4k--64k">2️⃣ Step 2: Fix the Context Length (4K → 64K)</a></li>
+    <li><a href="#3-step-3-connect-opencode-desktop">3️⃣ Step 3: Connect OpenCode Desktop</a></li>
+    <li><a href="#-the-offline-build">🚀 The Offline Build</a>
+      <ol>
+        <li><a href="#-testing-it-in-chrome">🌐 Testing it in Chrome</a></li>
+      </ol>
+    </li>
+    <li><a href="#-cloud-vs-local-my-numbers">⚖️ Cloud vs Local: My Numbers</a></li>
+    <li><a href="#-quick-fixes">🛠️ Quick Fixes</a></li>
+    <li><a href="#-your-turn">💬 Your Turn</a></li>
+    <li><a href="#-sources">📚 Sources</a></li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+            
+                <section class="widget cs-youtube-widget">
+    <div class="widget-icon">
+        <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-youtube"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></svg>
+    </div>
+    <h2 class="widget-title section-title">Watch on YouTube</h2>
+
+    <div class="cs-youtube-widget-card">
+        <p>
+            Video walkthroughs of every tutorial, with <strong>4,900&#43;</strong> developers subscribed.
+        </p>
+        
+<a class="cs-btn cs-btn--youtube" href="https://www.youtube.com/@TheCodeStreet?sub_confirmation=1" target="_blank" rel="noopener">
+    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-youtube"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></svg>
+    <span>Subscribe on YouTube</span>
+</a>
+
+    </div>
+</section>
+
+            
+        
+    </aside>
+
+
+        </div>
+        <footer class="cs-footer">
+    <div class="cs-container cs-footer__grid">
+        <div class="cs-footer__brand">
+            <a class="cs-brand" href="/" aria-label="The Code Street home"><img src="/img/logo_hu_2cd295f811d27b71.png" width="96" height="96" alt="The Code Street logo" loading="lazy">
+                <span>The <em>Code</em> Street</span>
+            </a>
+            <p>Hands-on AI tutorials for developers: AI agents, local LLMs and AI coding tools, through blogs and videos.</p>
+            <ul class="cs-social">
+                <li>
+                    <a href="https://facebook.com/thecodestreet" target="_blank" rel="noopener me" aria-label="Facebook" title="Facebook"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-facebook"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg></a>
+                </li>
+                <li>
+                    <a href="https://github.com/rajivcodelab" target="_blank" rel="noopener me" aria-label="GitHub" title="GitHub"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+</a>
+                </li>
+                <li>
+                    <a href="https://linkedin.com/in/rjvranjan80" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linkedin"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 11v5" /><path d="M8 8v.01" /><path d="M12 16v-5" /><path d="M16 16v-3a2 2 0 1 0 -4 0" /><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" /></svg></a>
+                </li>
+                <li>
+                    <a href="/index.xml" target="_blank" rel="noopener me" aria-label="RSS" title="RSS"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+</a>
+                </li>
+                <li>
+                    <a href="https://youtube.com/@TheCodeStreet" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-youtube"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></svg></a>
+                </li>
+            </ul>
+        </div>
+
+        <nav class="cs-footer__col" aria-label="Topics">
+            <p class="cs-footer__title">Topics</p>
+            <ul>
+                <li><a href="/categories/local-llms/">Local LLMs</a></li>
+                <li><a href="/categories/ai-coding/">AI Coding</a></li>
+                <li><a href="/categories/semantic-kernel/">Semantic Kernel</a></li>
+                <li><a href="/categories/ai-agents/">AI Agents</a></li>
+                <li><a href="/categories/ai-tools/">AI Tools</a></li>
+                <li><a href="/categories/genai/">GenAI</a></li>
+                <li><a href="/categories/">All topics</a></li>
+            </ul>
+        </nav>
+
+        <nav class="cs-footer__col" aria-label="Learn">
+            <p class="cs-footer__title">Learn</p>
+            <ul>
+                <li><a href="/post/">All tutorials</a></li>
+                <li><a href="/videos/">Videos</a></li>
+                <li><a href="/projects/">Source code &amp; projects</a></li>
+                <li><a href="https://www.youtube.com/@TheCodeStreet?sub_confirmation=1" target="_blank" rel="noopener">YouTube channel</a></li>
+                <li><a href="/index.xml">RSS feed</a></li>
+            </ul>
+        </nav>
+
+        <nav class="cs-footer__col" aria-label="About">
+            <p class="cs-footer__title">The Code Street</p>
+            <ul>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/terms-conditions/">Terms</a></li>
+                <li><a href="/privacy-policy/">Privacy</a></li>
+                <li><a href="/disclaimer/">Disclaimer</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="cs-container cs-footer__bottom">
+        <span>&copy; 2024 &ndash; 2026 The Code Street</span>
+        <span>Made for developers learning AI.</span>
+    </div>
+</footer>
+
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.64e2e29c7b1bd8b3ca8af9b66224401a6b239f453fa4363850ad78c31899208a.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+<script>
+    
+    document.addEventListener('click', function (e) {
+        var facade = e.target.closest('.cs-video-facade');
+        if (!facade) return;
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + facade.dataset.videoId + '?autoplay=1&rel=0';
+        iframe.title = facade.getAttribute('aria-label');
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        iframe.className = 'cs-video-iframe';
+        facade.replaceWith(iframe);
+    });
+
+    
+    (function () {
+        var header = document.getElementById('cs-header');
+        if (!header) return;
+
+        var toggle = header.querySelector('.cs-nav-toggle');
+        function setMenu(open) {
+            header.classList.toggle('is-open', open);
+            if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        if (toggle) {
+            toggle.addEventListener('click', function () { setMenu(!header.classList.contains('is-open')); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+            document.addEventListener('click', function (e) { if (!header.contains(e.target)) setMenu(false); });
+            header.querySelector('.cs-nav').addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+        }
+
+        var bar = header.querySelector('.cs-progress span');
+        var article = document.querySelector('.article-content');
+        var ticking = false;
+        function update() {
+            ticking = false;
+            header.classList.toggle('is-scrolled', window.scrollY > 4);
+            if (bar && article) {
+                var top = article.getBoundingClientRect().top + window.scrollY;
+                var total = article.offsetHeight - window.innerHeight * 0.5;
+                var done = total > 0 ? (window.scrollY - top + header.offsetHeight) / total : 0;
+                bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, done)) + ')';
+            }
+        }
+        function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        update();
+    })();
+</script>
+
+    </body>
+</html>

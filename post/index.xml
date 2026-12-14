@@ -7,6 +7,265 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
         <copyright>The Code Street</copyright><atom:link href="https://thecodestreet.dev/post/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>How to Use Ollama with OpenCode Desktop on Windows (Qwen 4, No Internet, ₹0)</title>
+        <link>https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/</link>
+        <pubDate>Sun, 13 Dec 2026 19:30:00 +0530</pubDate>
+        
+        <guid>https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/</guid>
+        <description>&lt;img src="https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/cover.png" alt="Featured image of post How to Use Ollama with OpenCode Desktop on Windows (Qwen 4, No Internet, ₹0)" /&gt;&lt;p&gt;I built a full expense tracker with OpenCode and Qwen 4 with my internet switched off. No API key, no paid subscription, no cloud AI. Qwen 4 ran locally on my RTX 4070 through Ollama, and OpenCode planned the app, wrote all three files and even tested the app itself.&lt;/p&gt;
+&lt;p&gt;This is part 3 of my OpenCode series. Part 1 set up &lt;a class=&#34;link&#34; href=&#34;https://thecodestreet.dev/post/how-to-use-opencode-on-windows/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;OpenCode in the terminal&lt;/a&gt;, and part 2 covered the &lt;a class=&#34;link&#34; href=&#34;https://thecodestreet.dev/post/how-to-use-opencode-desktop-on-windows/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;OpenCode desktop app&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;-watch-the-video&#34;&gt;🎥 Watch the Video
+&lt;/h2&gt;&lt;div class=&#34;video-wrapper&#34;&gt;
+    &lt;iframe loading=&#34;lazy&#34; 
+            src=&#34;https://www.youtube.com/embed/Xgz7RR7O9PQ&#34; 
+            allowfullscreen 
+            title=&#34;YouTube Video&#34;
+    &gt;
+    &lt;/iframe&gt;
+&lt;/div&gt;
+
+&lt;p&gt;👉 &lt;strong&gt;&lt;a class=&#34;link&#34; href=&#34;https://youtu.be/Xgz7RR7O9PQ&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Watch on YouTube: How to Use Ollama with OpenCode Desktop on Windows&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;-remember-econnrefused&#34;&gt;🔌 Remember ECONNREFUSED?
+&lt;/h2&gt;&lt;p&gt;In part 2, the desktop app showed &lt;code&gt;ECONNREFUSED&lt;/code&gt;. OpenCode was trying to reach Ollama, and Ollama wasn&amp;rsquo;t running. This post fixes that properly: set up a local model, fix the one setting that trips up most people, and build the same app with no internet.&lt;/p&gt;
+&lt;h2 id=&#34;-why-run-opencode-locally&#34;&gt;🤔 Why Run OpenCode Locally?
+&lt;/h2&gt;&lt;p&gt;&lt;img src=&#34;https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/why_local.webp&#34;
+	width=&#34;1280&#34;
+	height=&#34;720&#34;
+	srcset=&#34;https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/why_local_hu_37537451367ef2d.webp 480w, https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/why_local_hu_2207707b6940428a.webp 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Why run OpenCode locally: private, no API key, works offline, no quota, with the trade-off&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;177&#34;
+		data-flex-basis=&#34;426px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;In parts 1 and 2 I used free cloud models. They work well, but free access can come with usage limits and may not stay free. A local model is different:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Private:&lt;/strong&gt; your prompts and code stay on your own machine.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;No API key:&lt;/strong&gt; no cloud account needed.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Offline:&lt;/strong&gt; once everything is downloaded, it works without internet.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;No quota:&lt;/strong&gt; you can&amp;rsquo;t run out of a cloud usage limit.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;The trade-off:&lt;/strong&gt; local models are slower, and how well they run depends on your hardware.&lt;/p&gt;
+&lt;h2 id=&#34;1-step-1-install-ollama-and-pull-qwen-4&#34;&gt;1️⃣ Step 1: Install Ollama and Pull Qwen 4
+&lt;/h2&gt;&lt;p&gt;If you followed my Hermes Agent series, you probably have Ollama already. If not, download the Windows installer from &lt;a class=&#34;link&#34; href=&#34;https://ollama.com/download&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;ollama.com/download&lt;/a&gt;. Then check it works and pull the model:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-powershell&#34; data-lang=&#34;powershell&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;ollama&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;-version&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;ollama&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;pull&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;qwen4&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;ollama&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;list&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;OpenCode isn&amp;rsquo;t just a chatbot. It reads files, creates files and runs commands through tools, so the model you pick &lt;strong&gt;must support tool calling&lt;/strong&gt;. I used &lt;a class=&#34;link&#34; href=&#34;https://ollama.com/library/qwen4&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Qwen 4&lt;/a&gt;. I tested it on its own in &lt;a class=&#34;link&#34; href=&#34;https://thecodestreet.dev/post/qwen-4-35b-local-test/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;I Tested Qwen 4 35B Locally&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;My hardware: &lt;strong&gt;NVIDIA RTX 4070 (12 GB VRAM), 32 GB RAM, Windows 11.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;💡 &lt;strong&gt;Got an 8 GB graphics card?&lt;/strong&gt; Don&amp;rsquo;t grab the 36 GB model. Start with a smaller quantized model that fits your memory.&lt;/p&gt;
+&lt;h2 id=&#34;2-step-2-fix-the-context-length-4k--64k&#34;&gt;2️⃣ Step 2: Fix the Context Length (4K → 64K)
+&lt;/h2&gt;&lt;p&gt;&lt;img src=&#34;https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/context_working_memory.webp&#34;
+	width=&#34;1280&#34;
+	height=&#34;720&#34;
+	srcset=&#34;https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/context_working_memory_hu_e2f6504776bd1b23.webp 480w, https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/context_working_memory_hu_8d5a8a40c2cdb879.webp 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Context is the model’s working memory: your instructions, the code it reads, the files it creates and the conversation&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;177&#34;
+		data-flex-basis=&#34;426px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;This is the setting that trips up most people. Context length is the model&amp;rsquo;s working memory: your instructions, the code it reads, the files it creates and the conversation so far. If it&amp;rsquo;s too small, the model forgets things or stops halfway.&lt;/p&gt;
+&lt;p&gt;Check your current setting:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-powershell&#34; data-lang=&#34;powershell&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;ollama&lt;/span&gt; &lt;span class=&#34;nb&#34;&gt;ps
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/context_4096_to_64k.webp&#34;
+	width=&#34;1280&#34;
+	height=&#34;720&#34;
+	srcset=&#34;https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/context_4096_to_64k_hu_7d82f1db622adba8.webp 480w, https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/context_4096_to_64k_hu_28fd91944ad85a50.webp 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;ollama ps showed 4096 on my setup; Ollama Settings set it to 64K&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;177&#34;
+		data-flex-basis=&#34;426px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;On my initial setup, the CONTEXT column showed &lt;strong&gt;4096&lt;/strong&gt;. OpenCode needs &lt;strong&gt;64k or more&lt;/strong&gt; (&lt;a class=&#34;link&#34; href=&#34;https://docs.ollama.com/integrations/opencode&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Ollama: OpenCode&lt;/a&gt;). On GPUs with under 24 GB of VRAM, Ollama&amp;rsquo;s default is 4k (&lt;a class=&#34;link&#34; href=&#34;https://docs.ollama.com/context-length&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Ollama: context length&lt;/a&gt;).&lt;/p&gt;
+&lt;p&gt;The fix:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Open the Ollama app → &lt;strong&gt;Settings&lt;/strong&gt; → &lt;strong&gt;Context length&lt;/strong&gt; → &lt;strong&gt;64K&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Restart Ollama.&lt;/li&gt;
+&lt;li&gt;Run the model again, then check &lt;code&gt;ollama ps&lt;/code&gt;. CONTEXT should now show 64K.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;Also check the PROCESSOR column.&lt;/strong&gt; 100% GPU is fastest. Mine showed &lt;strong&gt;79% CPU / 21% GPU&lt;/strong&gt;, because Qwen 4 is bigger than my 12 GB of VRAM. It works, but it&amp;rsquo;s slower. If yours is mostly CPU, try a smaller model or a lower context length.&lt;/p&gt;
+&lt;p&gt;New to context? I explained it in more depth in &lt;a class=&#34;link&#34; href=&#34;https://thecodestreet.dev/post/what-is-context-size-in-ollama/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;What Is Context Size in Ollama?&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&#34;3-step-3-connect-opencode-desktop&#34;&gt;3️⃣ Step 3: Connect OpenCode Desktop
+&lt;/h2&gt;&lt;p&gt;Make sure Ollama is running first. That&amp;rsquo;s the fix for &lt;code&gt;ECONNREFUSED&lt;/code&gt;. Then open OpenCode Desktop and click the &lt;strong&gt;model picker under the chat box&lt;/strong&gt;. Your Ollama models show up in the list with no API key and no cloud account: OpenCode finds a local Ollama by itself (&lt;a class=&#34;link&#34; href=&#34;https://opencode.ai/docs/providers&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;OpenCode providers&lt;/a&gt;). Pick your model.&lt;/p&gt;
+&lt;p&gt;You can also start OpenCode with your Ollama model from the terminal:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-powershell&#34; data-lang=&#34;powershell&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;ollama&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;launch&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;opencode&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;-model&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;qwen4&lt;/span&gt;&lt;span class=&#34;err&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;latest&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id=&#34;-the-offline-build&#34;&gt;🚀 The Offline Build
+&lt;/h2&gt;&lt;p&gt;I turned my Wi-Fi &lt;strong&gt;off&lt;/strong&gt;, created a new folder called &lt;code&gt;expense-tracker-local&lt;/code&gt;, initialised a Git repository (so the review view works) and started in &lt;strong&gt;Plan&lt;/strong&gt; mode with this prompt:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Build a simple expense tracker web application using HTML, CSS and JavaScript.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;I should be able to:
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;- Add expenses with an amount in Indian rupees, category and date.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;- View my total monthly expenses.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;- Filter and organize expenses by category.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;- Save all expenses using browser localStorage.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Keep the application simple and organize the code into three separate files: HTML, CSS and JavaScript.
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Qwen 4 planned the app, then in &lt;strong&gt;Build&lt;/strong&gt; mode it wrote all three files and tested the app itself, all with no internet.&lt;/p&gt;
+&lt;h3 id=&#34;-testing-it-in-chrome&#34;&gt;🌐 Testing it in Chrome
+&lt;/h3&gt;&lt;p&gt;To check that saving works, I opened &lt;code&gt;index.html&lt;/code&gt; in Chrome instead of OpenCode&amp;rsquo;s built-in preview. In part 2 I found that the built-in preview uses isolated storage, so data can disappear on refresh. In Chrome, I added an expense, the monthly total updated, and the data was still there after a refresh.&lt;/p&gt;
+&lt;h2 id=&#34;-cloud-vs-local-my-numbers&#34;&gt;⚖️ Cloud vs Local: My Numbers
+&lt;/h2&gt;&lt;p&gt;Same app, same idea, three runs:&lt;/p&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Run&lt;/th&gt;
+          &lt;th&gt;Plan time&lt;/th&gt;
+          &lt;th&gt;Build time&lt;/th&gt;
+          &lt;th&gt;Internet&lt;/th&gt;
+          &lt;th&gt;Cost&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Part 1: free cloud model (terminal)&lt;/td&gt;
+          &lt;td&gt;17.7 s&lt;/td&gt;
+          &lt;td&gt;3m 16s&lt;/td&gt;
+          &lt;td&gt;Yes&lt;/td&gt;
+          &lt;td&gt;Free&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Part 2: free cloud model (desktop)&lt;/td&gt;
+          &lt;td&gt;1m 12s&lt;/td&gt;
+          &lt;td&gt;about 3 min&lt;/td&gt;
+          &lt;td&gt;Yes&lt;/td&gt;
+          &lt;td&gt;Free&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Part 3: Qwen 4 on Ollama (local)&lt;/td&gt;
+          &lt;td&gt;2m 21s&lt;/td&gt;
+          &lt;td&gt;26m 1s*&lt;/td&gt;
+          &lt;td&gt;&lt;strong&gt;No&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;strong&gt;$0.00&lt;/strong&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;*Includes the agent testing its own app. On my card, Qwen 4 ran mostly on the CPU (79% CPU / 21% GPU), which explains much of the gap.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/cloud_vs_local.webp&#34;
+	width=&#34;1280&#34;
+	height=&#34;720&#34;
+	srcset=&#34;https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/cloud_vs_local_hu_4fde720f77248d88.webp 480w, https://thecodestreet.dev/post/how-to-use-ollama-with-opencode-desktop/cloud_vs_local_hu_7451072ab6e25a46.webp 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Cloud or local: cloud gives bigger models with no hardware worries; local gives privacy, offline use and no limits&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;177&#34;
+		data-flex-basis=&#34;426px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;My takeaway:&lt;/strong&gt; cloud models are better when you want larger, more capable models without worrying about hardware. Local models give you privacy, offline use and no usage limits. If you have a decent GPU and enjoy experimenting, running OpenCode locally is worth trying.&lt;/p&gt;
+&lt;h2 id=&#34;-quick-fixes&#34;&gt;🛠️ Quick Fixes
+&lt;/h2&gt;&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Problem&lt;/th&gt;
+          &lt;th&gt;Fix&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;code&gt;ECONNREFUSED&lt;/code&gt;&lt;/td&gt;
+          &lt;td&gt;OpenCode can&amp;rsquo;t reach Ollama. Make sure Ollama is running.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;The model forgets things or stops halfway&lt;/td&gt;
+          &lt;td&gt;Raise the context length to 64K.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;Very slow&lt;/td&gt;
+          &lt;td&gt;Check PROCESSOR in &lt;code&gt;ollama ps&lt;/code&gt;. 100% GPU is best; a large CPU share means the model is bigger than your VRAM.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;The model doesn&amp;rsquo;t use tools&lt;/td&gt;
+          &lt;td&gt;Pick a model that supports tool calling.&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&amp;ldquo;model not found&amp;rdquo; after switching Plan → Build&lt;/td&gt;
+          &lt;td&gt;Re-pick your model in the model selector.&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;-your-turn&#34;&gt;💬 Your Turn
+&lt;/h2&gt;&lt;p&gt;Which local AI model are you running, and how much VRAM does your GPU have? Tell me in the comments on the video, and subscribe to &lt;a class=&#34;link&#34; href=&#34;https://www.youtube.com/@thecodestreet&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;The Code Street&lt;/a&gt; for the rest of the OpenCode series.&lt;/p&gt;
+&lt;h2 id=&#34;-sources&#34;&gt;📚 Sources
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://ollama.com/download&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Ollama download&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://ollama.com/library/qwen4&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Qwen 4 in the Ollama library&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://docs.ollama.com/context-length&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Ollama: context length&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://docs.ollama.com/integrations/opencode&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Ollama: OpenCode integration&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://docs.ollama.com/faq&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Ollama FAQ (PROCESSOR column)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://opencode.ai/docs/providers&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;OpenCode providers&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+        </item>
+        <item>
         <title>I Tested Qwen 4 35B Locally: Is It Worth The Wait?</title>
         <link>https://thecodestreet.dev/post/qwen-4-35b-local-test/</link>
         <pubDate>Wed, 09 Dec 2026 21:00:00 +0530</pubDate>

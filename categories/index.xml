@@ -7,12 +7,28 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
         <copyright>The Code Street</copyright>
-        <lastBuildDate>Wed, 09 Dec 2026 15:33:53 +0000</lastBuildDate><atom:link href="https://thecodestreet.dev/categories/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Mon, 14 Dec 2026 06:52:17 +0000</lastBuildDate><atom:link href="https://thecodestreet.dev/categories/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>AI Coding</title>
+        <link>https://thecodestreet.dev/categories/ai-coding/</link>
+        <pubDate>Sun, 13 Dec 2026 19:30:00 +0530</pubDate>
+        
+        <guid>https://thecodestreet.dev/categories/ai-coding/</guid>
+        <description></description>
+        </item>
+        <item>
         <title>AI Tools</title>
         <link>https://thecodestreet.dev/categories/ai-tools/</link>
-        <pubDate>Wed, 09 Dec 2026 21:00:00 +0530</pubDate>
+        <pubDate>Sun, 13 Dec 2026 19:30:00 +0530</pubDate>
         
         <guid>https://thecodestreet.dev/categories/ai-tools/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Local AI</title>
+        <link>https://thecodestreet.dev/categories/local-ai/</link>
+        <pubDate>Sun, 13 Dec 2026 19:30:00 +0530</pubDate>
+        
+        <guid>https://thecodestreet.dev/categories/local-ai/</guid>
         <description></description>
         </item>
         <item>
@@ -21,14 +37,6 @@
         <pubDate>Wed, 09 Dec 2026 21:00:00 +0530</pubDate>
         
         <guid>https://thecodestreet.dev/categories/local-llms/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>AI Coding</title>
-        <link>https://thecodestreet.dev/categories/ai-coding/</link>
-        <pubDate>Wed, 02 Dec 2026 19:30:00 +0530</pubDate>
-        
-        <guid>https://thecodestreet.dev/categories/ai-coding/</guid>
         <description></description>
         </item>
         <item>
